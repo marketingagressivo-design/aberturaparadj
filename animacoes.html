@@ -173,12 +173,12 @@ h1#tit span{color:#ff3b4f}
 (function () {
   var LOGO = [['chrome','CROMO 3D'],['neon','NEON'],['totem','TOTEM'],['outline','TRAÇO'],['dots','DOT MATRIX'],['scan','SCANLINES'],['rings','ANÉIS'],['slats','PERSIANA'],['echo','ECO'],['holo','HOLO 3D'],['grid','GRADE'],['glitch','GLITCH'],['contrast','CONTRASTE'],['quad','QUADRANTES'],['stack','SANFONA'],['wave','ONDA'],['punch','SOCO'],['coin','MOEDA'],['laser','LASER'],['particles','PARTÍCULAS'],['blocks','BLOCOS'],['neon2','NEON DUPLO'],['radar','RADAR'],['barcode','CÓDIGO'],['circuit','CIRCUITO'],['sweep','VARREDURA'],['layers','CAMADAS'],['wall','PAREDE']];
   // VÍDEO: o cliente manda um vídeo com fundo verde ou azul (chroma key)
-  var VIDEO = [['beet','BEET'],['vimpact','VÍDEO IMPACTO'],['vglasses','VÍDEO ÓCULOS'],['vfall','VÍDEO QUEDA · AVATAR 3D (vale 3 cenas)'],['vvortex','VÍDEO VÓRTICE · AVATAR 3D (vale 3 cenas)'],['vneon','VÍDEO NEON'],['vglitch','VÍDEO GLITCH']];
+  var VIDEO = [['beet','BEET'],['vimpact','VÍDEO IMPACTO'],['vglasses','VÍDEO ÓCULOS'],['vfall','VÍDEO QUEDA'],['vvortex','VÍDEO VÓRTICE'],['vneon','VÍDEO NEON'],['vglitch','VÍDEO GLITCH']];
   var NOVOS = {beet:1,red:1,vimpact:1,vglasses:1,vfall:1,vvortex:1,vneon:1,vglitch:1};
   var FOTO = [['red','RED'],['flash','FLASH'],['neonline','CONTORNO NEON'],['halftone','RETÍCULA'],['scanph','SCANLINES'],['echoph','ECO'],['totemph','TOTEM'],['holoph','HOLOGRAMA']];
   var q = new URLSearchParams(location.search), modo = q.get('m') === 'escolher' ? 'escolher' : 'ver', pedido = (q.get('p') || '').replace(/[^\w-]/g, ''), zap = (q.get('w') || '').replace(/\D/g, '');
   var promo = q.get('pr') === '1', ate = Number(q.get('ate')) || 0;
-  var brinde = q.get('b') === '1', maxB = Math.max(1, Number(q.get('max')) || 5), EXTRA = Number(q.get('ex')) || 100;   // brinde: até maxB cenas grátis; cada cena a mais = R$ 50
+  var brinde = q.get('b') === '1', maxB = Math.max(1, Number(q.get('max')) || 3), EXTRA = 50;   // brinde: até maxB cenas grátis; cada cena a mais = R$ 50
   var tabela = (q.get('t') || '8-150-450_12-200-550_16-250-650_20-300-750_31-400-950').split('_').map(function (x) { return x.split('-').map(Number); }).filter(function (x) { return x.length === 3; });
   if (promo && ate && Date.now() > ate) promo = false;   // passou do prazo: volta o preço normal
   // PROMOÇÃO RELÂMPAGO (só hoje, Ultra HD): preço fechado por painel — só o central (rc) ou central + laterais (rlat), até rlmax cenas
@@ -211,19 +211,19 @@ h1#tit span{color:#ff3b4f}
   var montou = false, montar = function (cat) { if (montou) return; montou = true; if (cat && cat.cenas && cat.cenas.length) montarCatalogo(cat); else montarFixo(); };
   try { fetch('catalogo.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(montar, function () { montar(null); }); } catch (e) { montar(null); }
   setTimeout(function () { montar(null); }, 6000);
-  var AV3D = { 'video:vfall': 1, 'video:vvortex': 1 }; function peso() { return Object.keys(sel).reduce(function (a, k) { return a + (AV3D[k] ? 3 : 1); }, 0); } function preco(n) { for (var i = 0; i < tabela.length; i++) if (n <= tabela[i][0]) return tabela[i]; return tabela[tabela.length - 1]; }
+  function preco(n) { for (var i = 0; i < tabela.length; i++) if (n <= tabela[i][0]) return tabela[i]; return tabela[tabela.length - 1]; }
   function atualizar() {
     var n = Object.keys(sel).length, tot = document.getElementById('tot');
     if (modo !== 'escolher') { tot.innerHTML = '<b>Gostou?</b><small>Me responde lá no WhatsApp com a sua nota de 0 a 10.</small>'; return; }
     document.getElementById('ok').disabled = !n;
     if (!n) { tot.innerHTML = '<b>Toque nas cenas que você quer</b><small>Elas ficam marcadas. Depois aperte OK.</small>'; return; }
     if (brinde) {
-      var ex = Math.max(0, peso() - maxB), vb = ex * EXTRA;
+      var ex = Math.max(0, n - maxB), vb = ex * EXTRA;
       tot.innerHTML = '<b>' + n + (n === 1 ? ' cena' : ' cenas') + ' · ' + (vb ? brl(vb) : 'R$ 0 (presente)') + '</b><small>' + (ex ? '🎁 ' + maxB + ' cenas grátis + ' + ex + (ex === 1 ? ' extra' : ' extras') + ' × R$ ' + EXTRA : '🎁 Presente: até ' + maxB + ' cenas grátis · cada cena a mais soma R$ ' + EXTRA) + '</small>';
       return;
     }
-    if (rl) { var vr = painel === 'laterais' ? rlat : rc; tot.innerHTML = '<b>' + n + (n === 1 ? ' cena' : ' cenas') + ' · ' + brl(vr) + '</b><s>' + brl(preco(peso())[2]) + '</s><small>Promoção relâmpago · Ultra HD · ' + (painel === 'laterais' ? 'painel central + laterais' : 'só o painel central') + ' · até ' + rlMax + ' cenas</small>'; return; }
-    var p = preco(peso()), v = promo ? p[1] : p[2];
+    if (rl) { var vr = painel === 'laterais' ? rlat : rc; tot.innerHTML = '<b>' + n + (n === 1 ? ' cena' : ' cenas') + ' · ' + brl(vr) + '</b><s>' + brl(preco(n)[2]) + '</s><small>Promoção relâmpago · Ultra HD · ' + (painel === 'laterais' ? 'painel central + laterais' : 'só o painel central') + ' · até ' + rlMax + ' cenas</small>'; return; }
+    var p = preco(n), v = promo ? p[1] : p[2];
     tot.innerHTML = '<b>' + n + (n === 1 ? ' cena' : ' cenas') + ' · ' + brl(v) + '</b>' + (promo ? '<s>' + brl(p[2]) + '</s>' : '') + '<small>Pacote de até ' + p[0] + ' cenas · Pix ou cartão, sem acréscimo</small>';
   }
   if (modo === 'escolher') {
@@ -242,7 +242,7 @@ h1#tit span{color:#ff3b4f}
   document.getElementById('ok').onclick = function () {
     var ks = Object.keys(sel); if (!ks.length) return;
     var c = ks.filter(function (k) { return k.indexOf('logo:') === 0; }).map(function (k) { return k.slice(5); }), f = ks.filter(function (k) { return k.indexOf('photo:') === 0; }).map(function (k) { return k.slice(6); }), vv = ks.filter(function (k) { return k.indexOf('video:') === 0; }).map(function (k) { return k.slice(6); });
-    var p = preco(peso()), v = brinde ? Math.max(0, peso() - maxB) * EXTRA : rl ? (painel === 'laterais' ? rlat : rc) : (promo ? p[1] : p[2]);
+    var p = preco(ks.length), v = brinde ? Math.max(0, ks.length - maxB) * EXTRA : rl ? (painel === 'laterais' ? rlat : rc) : (promo ? p[1] : p[2]);
     var txt = 'Quero a animação para o telão! ' + (pedido ? '#' + pedido + ' ' : '') + '\n' + ks.length + ' cenas · ' + brl(v) + (rl ? ' (promoção relâmpago, Ultra HD, ' + (painel === 'laterais' ? 'painel central + laterais' : 'só o painel central') + ')\n[rl:' + painel + ']' : '') + '\nLogo: ' + c.map(function (k) { return sel['logo:' + k]; }).join(', ') + (f.length ? '\nFoto: ' + f.map(function (k) { return sel['photo:' + k]; }).join(', ') : '') + (vv.length ? '\nVídeo (chroma): ' + vv.map(function (k) { return sel['video:' + k]; }).join(', ') : '') + '\n[c:' + c.join(',') + '|f:' + f.join(',') + (vv.length ? '|v:' + vv.join(',') : '') + ']';
     location.href = 'https://wa.me/' + zap + '?text=' + encodeURIComponent(txt);
   };
