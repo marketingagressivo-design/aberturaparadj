@@ -3,11 +3,20 @@
    embaixo pela metade (paradas). Arrastar, rolar o mouse, setas ou tocar na de cima/baixo troca a cena. No modo escolher, o botão
    "+ QUERO ESTA CENA" marca a cena do centro (o mesmo clique da grade antiga, então o pedido sai igual). */
 (function () {
-  var REMOVER = ['VÍDEO ÓCULOS'];   // cenas tiradas da página
+  var REMOVER = ['vglasses'];   // cenas tiradas da página (id da cena)
+  // as cenas são montadas depois que o catalogo.json chega: espera a grade ficar pronta (e parar de crescer)
+  var tentativas = 0, ultimo = -1;
+  (function esperar() {
+    var g = document.getElementById('gMix'), n = g ? g.children.length : 0;
+    if (n && n === ultimo) return iniciar();
+    ultimo = n; if (++tentativas > 80) { if (n) iniciar(); return; }
+    setTimeout(esperar, n ? 250 : 150);
+  })();
+  function iniciar() {
   var st = document.createElement('style'); st.textContent = "/* CARROSSEL VERTICAL: a cena do centro grande (toca a prévia), a anterior em cima e a próxima embaixo pela metade (paradas) */\n.car{position:relative;height:var(--carH,460px);margin:6px auto 0;max-width:680px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;outline:0;\n -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}\n.carTrack{position:absolute;inset:0}\n.car .c{position:absolute;left:50%;top:50%;margin:0;will-change:transform,opacity;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s,filter .38s;box-shadow:0 14px 40px #000c}\n.car.arrastando .c{transition:none}\n.car .c.lado{filter:brightness(.6) saturate(.75) blur(2.5px)}\n.car .c.lado .n{font-size:9px}\n.car .c.lado .tagFoto,.car .c.lado .tagNovo{transform:scale(.8);transform-origin:left top}\n.car .c canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}\n.car .c.still.temQuadro canvas{display:block}.car .c.still.temQuadro img{visibility:hidden}\n.car .c.centro{border-color:#ff283855}\n.esc .car .c.centro.on,.esc .car .c.on{border-color:var(--acc)}\n.carNum{position:absolute;right:6px;top:6px;z-index:3;background:#000b;border:1px solid #2b3a34;border-radius:999px;padding:3px 9px;font:700 11px Inter;color:#cfdad5}\n.carDica{position:absolute;left:0;right:0;bottom:4px;z-index:3;text-align:center;font:700 10.5px Inter;letter-spacing:.06em;color:#cfdad5;text-transform:uppercase;pointer-events:none;animation:dicaPisca 2.4s infinite}\n.carDica span{display:inline-block;color:var(--acc);animation:dicaSobe 1.2s infinite}\n.carDica span:last-child{animation-name:dicaDesce}\n@keyframes dicaPisca{0%,100%{opacity:.95}50%{opacity:.55}}\n@keyframes dicaSobe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}\n@keyframes dicaDesce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}\n.carEsc{display:none;margin:10px auto 0;max-width:640px}\n.esc .carEsc{display:flex;gap:8px;align-items:center}\n.carEsc button{flex:1;border:2px solid var(--acc);background:#1d1806;color:var(--acc);border-radius:12px;padding:13px 14px;font:800 13.5px Unbounded,system-ui;letter-spacing:.03em;cursor:pointer}\n.carEsc button.on{background:var(--acc);color:#111}\n.carEsc .cont{min-width:74px;text-align:center;font:800 11px Inter;color:var(--mut);line-height:1.2}.carEsc .cont b{display:block;font:800 20px Unbounded,system-ui;color:var(--fg)}\n.passoEsc{display:none;margin:10px 0 0;background:#1d1806;border:1px solid #4a3d0c;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;color:#f1e6bd}\n.esc .passoEsc{display:block}.passoEsc b{color:var(--acc)}\n.carTocar{display:block;text-align:center;color:var(--mut);font-size:12px;margin:8px 0 0}\n"; document.head.appendChild(st);
   var modo = document.body.classList.contains('esc') ? 'escolher' : 'ver';
   var tr = document.getElementById('gMix'); if (!tr) return;
-  [].slice.call(tr.children).forEach(function (b) { if (REMOVER.indexOf(b.getAttribute('aria-label')) >= 0) b.remove(); });
+  [].slice.call(tr.children).forEach(function (b) { var im = b.querySelector('img'), src = im ? im.getAttribute('src') || '' : ''; if (REMOVER.some(function (id) { return src.indexOf('_' + id + '.gif') >= 0; })) b.remove(); });
   var info = document.querySelector('.verCenas span'); if (info) info.textContent = 'uma de cada vez · arraste para cima';
   var passo = document.createElement('div'); passo.className = 'passoEsc';
   passo.innerHTML = '<b>Como escolher:</b> arraste para ver as cenas e toque em <b>＋ QUERO ESTA CENA</b> em cada uma que você gostar. Marque quantas quiser e aperte <b>OK</b> no final.';
@@ -96,4 +105,5 @@
     window.addEventListener('resize', medir);
     medir(); ir(0);
   })();
+  }
 })();
