@@ -178,7 +178,7 @@ h1#tit span{color:#ff3b4f}
   var FOTO = [['red','RED'],['flash','FLASH'],['neonline','CONTORNO NEON'],['halftone','RETÍCULA'],['scanph','SCANLINES'],['echoph','ECO'],['totemph','TOTEM'],['holoph','HOLOGRAMA']];
   var q = new URLSearchParams(location.search), modo = q.get('m') === 'escolher' ? 'escolher' : 'ver', pedido = (q.get('p') || '').replace(/[^\w-]/g, ''), zap = (q.get('w') || '').replace(/\D/g, '');
   var promo = q.get('pr') === '1', ate = Number(q.get('ate')) || 0;
-  var brinde = q.get('b') === '1', maxB = Math.max(1, Number(q.get('max')) || 3), EXTRA = 50;   // brinde: até maxB cenas grátis; cada cena a mais = R$ 50
+  var brinde = q.get('b') === '1', maxB = Math.max(1, Number(q.get('max')) || 5), EXTRA = Number(q.get('ex')) || 100;   // brinde: até maxB cenas grátis; cada cena a mais = R$ 50
   var tabela = (q.get('t') || '8-150-450_12-200-550_16-250-650_20-300-750_31-400-950').split('_').map(function (x) { return x.split('-').map(Number); }).filter(function (x) { return x.length === 3; });
   if (promo && ate && Date.now() > ate) promo = false;   // passou do prazo: volta o preço normal
   // PROMOÇÃO RELÂMPAGO (só hoje, Ultra HD): preço fechado por painel — só o central (rc) ou central + laterais (rlat), até rlmax cenas
@@ -218,7 +218,7 @@ h1#tit span{color:#ff3b4f}
     document.getElementById('ok').disabled = !n;
     if (!n) { tot.innerHTML = '<b>Toque nas cenas que você quer</b><small>Elas ficam marcadas. Depois aperte OK.</small>'; return; }
     if (brinde) {
-      var ex = Math.max(0, n - maxB), vb = ex * EXTRA;
+      var ex = Math.max(0, peso() - maxB), vb = ex * EXTRA;
       tot.innerHTML = '<b>' + n + (n === 1 ? ' cena' : ' cenas') + ' · ' + (vb ? brl(vb) : 'R$ 0 (presente)') + '</b><small>' + (ex ? '🎁 ' + maxB + ' cenas grátis + ' + ex + (ex === 1 ? ' extra' : ' extras') + ' × R$ ' + EXTRA : '🎁 Presente: até ' + maxB + ' cenas grátis · cada cena a mais soma R$ ' + EXTRA) + '</small>';
       return;
     }
@@ -242,7 +242,7 @@ h1#tit span{color:#ff3b4f}
   document.getElementById('ok').onclick = function () {
     var ks = Object.keys(sel); if (!ks.length) return;
     var c = ks.filter(function (k) { return k.indexOf('logo:') === 0; }).map(function (k) { return k.slice(5); }), f = ks.filter(function (k) { return k.indexOf('photo:') === 0; }).map(function (k) { return k.slice(6); }), vv = ks.filter(function (k) { return k.indexOf('video:') === 0; }).map(function (k) { return k.slice(6); });
-    var p = preco(peso()), v = brinde ? Math.max(0, ks.length - maxB) * EXTRA : rl ? (painel === 'laterais' ? rlat : rc) : (promo ? p[1] : p[2]);
+    var p = preco(peso()), v = brinde ? Math.max(0, peso() - maxB) * EXTRA : rl ? (painel === 'laterais' ? rlat : rc) : (promo ? p[1] : p[2]);
     var txt = 'Quero a animação para o telão! ' + (pedido ? '#' + pedido + ' ' : '') + '\n' + ks.length + ' cenas · ' + brl(v) + (rl ? ' (promoção relâmpago, Ultra HD, ' + (painel === 'laterais' ? 'painel central + laterais' : 'só o painel central') + ')\n[rl:' + painel + ']' : '') + '\nLogo: ' + c.map(function (k) { return sel['logo:' + k]; }).join(', ') + (f.length ? '\nFoto: ' + f.map(function (k) { return sel['photo:' + k]; }).join(', ') : '') + (vv.length ? '\nVídeo (chroma): ' + vv.map(function (k) { return sel['video:' + k]; }).join(', ') : '') + '\n[c:' + c.join(',') + '|f:' + f.join(',') + (vv.length ? '|v:' + vv.join(',') : '') + ']';
     location.href = 'https://wa.me/' + zap + '?text=' + encodeURIComponent(txt);
   };
