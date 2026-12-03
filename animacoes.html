@@ -19,7 +19,7 @@ main{max-width:1100px;margin:0 auto;padding:6px max(16px,env(safe-area-inset-lef
 h2{font:700 13px Inter;letter-spacing:.1em;color:var(--mut);margin:26px 0 10px}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .c{position:relative;border-radius:10px;overflow:hidden;background:#000;border:2px solid transparent;cursor:pointer;aspect-ratio:16/9;padding:0;color:inherit;font:inherit}
-.c img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto}
+.c img,.c video{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto}
 .c .n{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font:600 11px Inter;letter-spacing:.06em;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .c .ok{position:absolute;right:7px;top:7px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.35)}
 .esc .c.on{border-color:var(--acc)}
@@ -186,11 +186,17 @@ h1#tit span{color:#ff3b4f}
   if (rl) promo = false;
   document.body.className = modo === 'escolher' ? 'esc' : 'ver';
   var sel = {}, brl = function (v) { return 'R$ ' + Number(v).toLocaleString('pt-BR'); };
-  function card(id, nome, tipo, grade, ver) {
+  /* MP4 720p (gerado pela galeria, marcado no catalogo.json com m >= 2): toca só o vídeo que está na tela; sem MP4 ou com erro, fica o GIF */
+  var VIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); } else if (!v.paused) v.pause(); }); }, { rootMargin: '120px' }) : null;
+  function card(id, nome, tipo, grade, ver, mp4) {
     var b = document.createElement('button'); b.className = 'c'; b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', nome);
-    b.innerHTML = '<img loading="lazy" alt="" src="anim-' + tipo + '_' + id + '.gif' + (ver ? '?v=' + ver : '') + '" onerror="this.style.opacity=0"><span class="n">' + nome + '</span>' + (tipo === 'photo' ? '<span class="tagFoto">FOTO</span>' : tipo === 'video' ? '<span class="tagFoto tagVid">VÍDEO · CHROMA</span>' : '') + (NOVOS[id] ? '<span class="tagNovo">NOVO</span>' : '') + '<span class="ok"></span>';
+    var gif = 'anim-' + tipo + '_' + id + '.gif' + (ver ? '?v=' + ver : '');
+    b.innerHTML = (mp4 ? '<video muted loop playsinline preload="none" poster="' + gif + '" data-src="anim-' + tipo + '_' + id + '.mp4?v=' + mp4 + '"></video>' : '<img loading="lazy" alt="" src="' + gif + '" onerror="this.style.opacity=0">') + '<span class="n">' + nome + '</span>' + (tipo === 'photo' ? '<span class="tagFoto">FOTO</span>' : tipo === 'video' ? '<span class="tagFoto tagVid">VÍDEO · CHROMA</span>' : '') + (NOVOS[id] ? '<span class="tagNovo">NOVO</span>' : '') + '<span class="ok"></span>';
     b.onclick = function () { if (modo !== 'escolher') return; var k = tipo + ':' + id; if (sel[k]) delete sel[k]; else { if (rl && Object.keys(sel).length >= rlMax) { alert('Na promoção relâmpago entram até ' + rlMax + ' cenas.'); return; } sel[k] = nome; } b.classList.toggle('on', !!sel[k]); b.setAttribute('aria-pressed', String(!!sel[k])); atualizar(); };
     grade.appendChild(b);
+    var vd = b.querySelector('video');
+    if (vd) { vd.addEventListener('error', function () { var im = document.createElement('img'); im.alt = ''; im.src = gif; vd.parentNode.replaceChild(im, vd); }, true);
+      if (VIO) VIO.observe(vd); else { vd.src = vd.getAttribute('data-src'); vd.autoplay = true; } }
   }
   function montarFixo() {   // sem catalogo.json: listas fixas acima
     var mixed = [], fi = 0, step = Math.max(1, Math.round(LOGO.length / FOTO.length));
@@ -206,7 +212,7 @@ h1#tit span{color:#ff3b4f}
     var g = document.getElementById('gMix'), agora = Date.now(); NOVOS = {};
     cat.cenas = cat.cenas.filter(function (c) { return c && /^(logo|photo|video)$/.test(c.t) && /^[a-z0-9]+$/.test(c.id) && c.n; });
     cat.cenas.forEach(function (c) { if (c.desde && agora - Date.parse(c.desde) < 30 * 864e5) NOVOS[c.id] = 1; });
-    cat.cenas.forEach(function (c) { card(c.id, c.n, c.t, g, c.g); });
+    cat.cenas.forEach(function (c) { card(c.id, c.n, c.t, g, c.g, c.m >= 2 ? (c.mg || c.m) : 0); });
   }
   var montou = false, montar = function (cat) { if (montou) return; montou = true; if (cat && cat.cenas && cat.cenas.length) montarCatalogo(cat); else montarFixo(); };
   try { fetch('catalogo.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(montar, function () { montar(null); }); } catch (e) { montar(null); }
