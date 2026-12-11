@@ -115,6 +115,22 @@ h1#tit span{color:#ff3b4f}
  main{padding-bottom:0}
  .barra{position:static;padding:10px 16px;border-top:1px solid var(--line)}
 }
+/* 2.99.1062: cor obrigatória + espectro de áudio com exemplo */
+.apOp{display:none;max-width:1100px;margin:26px auto 8px;padding:0 14px}
+.esc .apOp{display:block}
+.apOp h2{font-size:18px;letter-spacing:.5px;margin:0 0 4px}
+.apOp p.sub{margin:0 0 12px;opacity:.8;font-size:14px}
+.apOp .obr{color:#ff5a6a;font-weight:700;font-size:12px;margin-left:6px}
+.apCores{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.apCor{background:#111;border:2px solid #333;border-radius:12px;color:#fff;padding:10px 8px;cursor:pointer;font:700 13px/1.2 inherit;display:flex;flex-direction:column;align-items:center;gap:8px}
+.apCor i{width:54px;height:54px;border-radius:50%;display:block;box-shadow:0 0 18px var(--c),inset 0 0 0 2px rgba(255,255,255,.15);background:var(--c)}
+.apCor.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.apEsp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.apEspOp{background:#111;border:2px solid #333;border-radius:12px;color:#fff;padding:10px;cursor:pointer;text-align:left;font:inherit}
+.apEspOp.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.apEspOp canvas{width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+.apEspOp b{display:block;margin-top:8px;font-size:15px}
+.apEspOp small{opacity:.75;font-size:12px}
 </style>
 </head>
 <body class="ver">
@@ -145,6 +161,11 @@ h1#tit span{color:#ff3b4f}
 <main id="main">
   <div class="catalogoCab" id="cenas"><h2>ESCOLHA AS CENAS DA SUA ANIMAÇÃO</h2><p class="sub">Estas são as cenas que podem entrar na sua animação no painel. As de <b>foto</b> estão misturadas com as de logo. As de <b>vídeo</b> (no topo) usam um vídeo seu gravado com <b>fundo verde ou azul</b>; a gente recorta e aplica na cena. Me chame no WhatsApp para escolher as suas.</p></div>
   <div class="grade" id="gMix"></div>
+  <section class="apOp" id="apCorSec"><h2>COR DA ANIMAÇÃO<span class="obr">OBRIGATÓRIO</span></h2><p class="sub">A cor dos efeitos e das luzes em volta da sua logo. Escolha uma.</p><div class="apCores" id="apCores"></div></section>
+  <section class="apOp" id="apEspSec"><h2>ESPECTRO DE ÁUDIO<span class="obr">OBRIGATÓRIO</span></h2><p class="sub">O espectro são as barrinhas que pulam com a música em volta da logo. Veja o exemplo e escolha se quer ou não.</p><div class="apEsp" id="apEsp">
+    <button type="button" class="apEspOp" data-e="1"><canvas width="480" height="270" data-demo="1"></canvas><b>COM espectro</b><small>barras pulando no ritmo da música</small></button>
+    <button type="button" class="apEspOp" data-e="0"><canvas width="480" height="270" data-demo="0"></canvas><b>SEM espectro</b><small>só a logo e os efeitos da cena</small></button>
+  </div></section>
   <div class="info">
     <ul class="chips">
       <li><b>No BPM</b> do seu set</li>
@@ -178,7 +199,8 @@ h1#tit span{color:#ff3b4f}
   var FOTO = [['red','RED'],['flash','FLASH'],['neonline','CONTORNO NEON'],['halftone','RETÍCULA'],['scanph','SCANLINES'],['echoph','ECO'],['totemph','TOTEM'],['holoph','HOLOGRAMA']];
   var q = new URLSearchParams(location.search), modo = q.get('m') === 'escolher' ? 'escolher' : 'ver', pedido = (q.get('p') || '').replace(/[^\w-]/g, ''), zap = (q.get('w') || '').replace(/\D/g, '');
   var promo = q.get('pr') === '1', ate = Number(q.get('ate')) || 0;
-  var brinde = q.get('b') === '1', maxB = Math.max(1, Number(q.get('max')) || 5), EXTRA = Number(q.get('ex')) || 100;   // brinde: até maxB cenas grátis; cada cena a mais = R$ 50
+  var comprado = q.get('c') === '1', dono = q.get('d') === '1';   // d=1: o DONO escolhe pelo cliente (a escolha volta para a extensão, não vai pelo WhatsApp)   // animação de logo JÁ PAGA: trava em max cenas (sem extra)
+  var brinde = q.get('b') === '1' || comprado, maxB = Math.max(1, Number(q.get('max')) || 5), EXTRA = Number(q.get('ex')) || 100;   // brinde: até maxB cenas grátis; cada cena a mais = R$ 50
   var tabela = (q.get('t') || '8-150-450_12-200-550_16-250-650_20-300-750_31-400-950').split('_').map(function (x) { return x.split('-').map(Number); }).filter(function (x) { return x.length === 3; });
   if (promo && ate && Date.now() > ate) promo = false;   // passou do prazo: volta o preço normal
   // PROMOÇÃO RELÂMPAGO (só hoje, Ultra HD): preço fechado por painel — só o central (rc) ou central + laterais (rlat), até rlmax cenas
@@ -192,7 +214,7 @@ h1#tit span{color:#ff3b4f}
     var b = document.createElement('button'); b.className = 'c'; b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', nome);
     var gif = 'anim-' + tipo + '_' + id + '.gif' + (ver ? '?v=' + ver : '');
     b.innerHTML = (mp4 ? '<video muted loop playsinline preload="none" poster="' + gif + '" data-src="anim-' + tipo + '_' + id + '.mp4?v=' + mp4 + '"></video>' : '<img loading="lazy" alt="" src="' + gif + '" onerror="this.style.opacity=0">') + '<span class="n">' + nome + '</span>' + (tipo === 'photo' ? '<span class="tagFoto">FOTO</span>' : tipo === 'video' ? '<span class="tagFoto tagVid">VÍDEO · CHROMA</span>' : '') + (NOVOS[id] ? '<span class="tagNovo">NOVO</span>' : '') + '<span class="ok"></span>';
-    b.onclick = function () { if (modo !== 'escolher') return; var k = tipo + ':' + id; if (sel[k]) delete sel[k]; else { if (rl && Object.keys(sel).length >= rlMax) { alert('Na promoção relâmpago entram até ' + rlMax + ' cenas.'); return; } sel[k] = nome; } b.classList.toggle('on', !!sel[k]); b.setAttribute('aria-pressed', String(!!sel[k])); atualizar(); };
+    b.onclick = function () { if (modo !== 'escolher') return; var k = tipo + ':' + id; if (sel[k]) delete sel[k]; else { if (comprado && peso() + (AV3D[k] ? 3 : 1) > maxB) { alert('Seu pacote tem ' + maxB + ' cenas e você já marcou ' + peso() + '. Para trocar, toque numa cena marcada para desmarcar.' + (AV3D[k] ? ' (Esta vale 3 cenas.)' : '')); return; } if (rl && Object.keys(sel).length >= rlMax) { alert('Na promoção relâmpago entram até ' + rlMax + ' cenas.'); return; } sel[k] = nome; } b.classList.toggle('on', !!sel[k]); b.setAttribute('aria-pressed', String(!!sel[k])); atualizar(); };
     grade.appendChild(b);
     var vd = b.querySelector('video');
     if (vd) { vd.addEventListener('error', function () { var im = document.createElement('img'); im.alt = ''; im.src = gif; vd.parentNode.replaceChild(im, vd); }, true);
@@ -218,13 +240,43 @@ h1#tit span{color:#ff3b4f}
   try { fetch('catalogo.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(montar, function () { montar(null); }); } catch (e) { montar(null); }
   setTimeout(function () { montar(null); }, 6000);
   var AV3D = { 'video:vfall': 1, 'video:vvortex': 1 };   // avatar 3D (queda e vórtice) vale 3 cenas
+  // 2.99.1062: COR (obrigatória) e ESPECTRO (sim/não, obrigatório) — vão no pedido como |p:cor|e:1
+  var CORES = [['ice','Gelo','#bfe9ff'],['red','Vermelho','#ff2a2a'],['green','Verde neon','#39ff14'],['pink','Rosa choque','#ff2bd6'],['violet','Violeta','#9b4dff'],['blue','Azul','#1e6bff'],['amber','Âmbar (dourado)','#ffb000'],['mono','Só branco','#ffffff']];
+  var cor = '', esp = null, corHex = function () { var c = CORES.filter(function (x) { return x[0] === cor; })[0]; return c ? c[2] : '#39ff14'; };
+  (function () {
+    var bx = document.getElementById('apCores'); if (!bx) return;
+    CORES.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'apCor'; b.style.setProperty('--c', c[2]); b.innerHTML = '<i></i>' + c[1];
+      b.onclick = function () { cor = c[0]; [].forEach.call(bx.children, function (x) { x.classList.toggle('on', x === b); }); atualizar(); }; bx.appendChild(b); });
+    [].forEach.call(document.querySelectorAll('.apEspOp'), function (o) { o.onclick = function () { esp = o.getAttribute('data-e') === '1'; [].forEach.call(document.querySelectorAll('.apEspOp'), function (x) { x.classList.toggle('on', x === o); }); atualizar(); }; });
+    var cvs = [].slice.call(document.querySelectorAll('canvas[data-demo]')), t0 = performance.now();
+    function quadro(t) {
+      var s = (t - t0) / 1000, beat = Math.pow(Math.max(0, Math.cos(s * Math.PI * 125 / 60)), 8), hex = corHex();
+      cvs.forEach(function (cv) {
+        var g = cv.getContext('2d'), W = cv.width, H = cv.height, com = cv.getAttribute('data-demo') === '1';
+        g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+        g.save(); g.shadowColor = hex; g.shadowBlur = 18 + beat * 22; g.fillStyle = '#fff'; g.font = '900 ' + Math.round(46 + beat * 6) + 'px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SUA LOGO', W / 2, H / 2 - (com ? 18 : 0)); g.restore();
+        if (com) { var n = 40, bw = W / n; g.save(); g.shadowColor = hex; g.shadowBlur = 10; g.fillStyle = hex;
+          for (var i = 0; i < n; i++) { var x = Math.abs(i - n / 2) / (n / 2), a = (0.25 + 0.75 * (1 - x)) * (0.35 + 0.65 * Math.abs(Math.sin(s * 6 + i * 0.9) * Math.sin(s * 2.3 + i * 0.37))) * (0.6 + 0.4 * beat), h = a * H * 0.32;
+            g.fillRect(i * bw + 2, H - 16 - h, bw - 4, h); }
+          g.restore(); }
+      });
+      requestAnimationFrame(quadro);
+    }
+    if (cvs.length && document.body.className === 'esc') requestAnimationFrame(quadro);
+  })();
   function peso() { return Object.keys(sel).reduce(function (a, k) { return a + (AV3D[k] ? 3 : 1); }, 0); }
   function preco(n) { for (var i = 0; i < tabela.length; i++) if (n <= tabela[i][0]) return tabela[i]; return tabela[tabela.length - 1]; }
   function atualizar() {
     var n = Object.keys(sel).length, tot = document.getElementById('tot');
     if (modo !== 'escolher') { tot.innerHTML = '<b>Gostou?</b><small>Me responde lá no WhatsApp com a sua nota de 0 a 10.</small>'; return; }
-    document.getElementById('ok').disabled = !n;
-    if (!n) { tot.innerHTML = '<b>Toque nas cenas que você quer</b><small>Elas ficam marcadas. Depois aperte OK.</small>'; return; }
+    document.getElementById('ok').disabled = !n || !cor || esp === null;
+    if (!n) { tot.innerHTML = '<b>Toque nas cenas que você quer</b><small>Elas ficam marcadas. Depois escolha a cor e o espectro e aperte OK.</small>'; return; }
+    if (!cor || esp === null) { tot.innerHTML = '<b>' + n + (n === 1 ? ' cena marcada' : ' cenas marcadas') + '</b><small>Falta escolher ' + (!cor && esp === null ? 'a COR e o ESPECTRO' : !cor ? 'a COR' : 'se quer o ESPECTRO') + ' (logo abaixo das cenas).</small>'; return; }
+    if (comprado) {
+      var rest = Math.max(0, maxB - peso());
+      tot.innerHTML = '<b>' + peso() + ' de ' + maxB + ' cenas</b><small>' + (rest ? 'Ainda dá para escolher ' + rest + (rest === 1 ? ' cena' : ' cenas') : 'Pacote completo. Agora é só apertar OK') + ' · já pago</small>';
+      return;
+    }
     if (brinde) {
       var ex = Math.max(0, peso() - maxB), vb = ex * EXTRA;
       tot.innerHTML = '<b>' + n + (n === 1 ? ' cena' : ' cenas') + ' · ' + (vb ? brl(vb) : 'R$ 0 (presente)') + '</b><small>' + (ex ? '🎁 ' + maxB + ' cenas grátis + ' + ex + (ex === 1 ? ' extra' : ' extras') + ' × R$ ' + EXTRA : '🎁 Presente: até ' + maxB + ' cenas grátis · cada cena a mais soma R$ ' + EXTRA) + '</small>';
@@ -236,7 +288,7 @@ h1#tit span{color:#ff3b4f}
   }
   if (modo === 'escolher') {
     document.getElementById('tit').textContent = 'Escolha as cenas da sua animação';
-    document.getElementById('sub').textContent = 'Toque nas cenas que você quer (fica marcado, igual selecionar fotos na galeria) e aperte OK. Quanto mais cenas, mais longa e variada fica a sua animação no painel.';
+    document.getElementById('sub').textContent = dono ? 'MODO DONO · escolhendo pelo cliente #' + (pedido || '?') + (comprado ? ' (' + maxB + ' cenas)' : '') + '. Aperte OK no final: a escolha volta para a extensão.' : comprado ? 'Seu pacote tem ' + maxB + ' cenas. Toque nas que você quer (fica marcado, igual selecionar fotos na galeria) e aperte OK.' : 'Toque nas cenas que você quer (fica marcado, igual selecionar fotos na galeria) e aperte OK. Quanto mais cenas, mais longa e variada fica a sua animação no painel.';
     var of = document.getElementById('oferta');
     if (rl) {
       var box = document.getElementById('rl'); box.style.display = 'block';
@@ -249,11 +301,20 @@ h1#tit span{color:#ff3b4f}
   }
   document.getElementById('ok').onclick = function () {
     var ks = Object.keys(sel); if (!ks.length) return;
+    if (!cor || esp === null) { alert('Escolha a COR da animação e se quer o ESPECTRO de áudio (logo abaixo das cenas).'); var sx = document.getElementById(!cor ? 'apCorSec' : 'apEspSec'); if (sx) sx.scrollIntoView({ behavior: 'smooth' }); return; }
+    if (comprado && peso() < maxB && !confirm('Você marcou ' + peso() + ' de ' + maxB + ' cenas. Mandar assim mesmo?')) return;
     var c = ks.filter(function (k) { return k.indexOf('logo:') === 0; }).map(function (k) { return k.slice(5); }), f = ks.filter(function (k) { return k.indexOf('photo:') === 0; }).map(function (k) { return k.slice(6); }), vv = ks.filter(function (k) { return k.indexOf('video:') === 0; }).map(function (k) { return k.slice(6); });
     var p = preco(peso()), v = brinde ? Math.max(0, peso() - maxB) * EXTRA : rl ? (painel === 'laterais' ? rlat : rc) : (promo ? p[1] : p[2]);
-    var txt = 'Quero a animação para o telão! ' + (pedido ? '#' + pedido + ' ' : '') + '\n' + ks.length + ' cenas · ' + brl(v) + (rl ? ' (promoção relâmpago, Ultra HD, ' + (painel === 'laterais' ? 'painel central + laterais' : 'só o painel central') + ')\n[rl:' + painel + ']' : '') + '\nLogo: ' + c.map(function (k) { return sel['logo:' + k]; }).join(', ') + (f.length ? '\nFoto: ' + f.map(function (k) { return sel['photo:' + k]; }).join(', ') : '') + (vv.length ? '\nVídeo (chroma): ' + vv.map(function (k) { return sel['video:' + k]; }).join(', ') : '') + '\n[c:' + c.join(',') + '|f:' + f.join(',') + (vv.length ? '|v:' + vv.join(',') : '') + ']';
+    var txt = 'Quero a animação para o telão! ' + (pedido ? '#' + pedido + ' ' : '') + '\n' + ks.length + ' cenas · ' + (comprado ? 'já pagas' : brl(v)) + (rl ? ' (promoção relâmpago, Ultra HD, ' + (painel === 'laterais' ? 'painel central + laterais' : 'só o painel central') + ')\n[rl:' + painel + ']' : '') + '\nLogo: ' + c.map(function (k) { return sel['logo:' + k]; }).join(', ') + (f.length ? '\nFoto: ' + f.map(function (k) { return sel['photo:' + k]; }).join(', ') : '') + (vv.length ? '\nVídeo (chroma): ' + vv.map(function (k) { return sel['video:' + k]; }).join(', ') : '') + '\nCor: ' + CORES.filter(function (x) { return x[0] === cor; })[0][1] + '\nEspectro de áudio: ' + (esp ? 'sim' : 'não') + '\n[c:' + c.join(',') + '|f:' + f.join(',') + (vv.length ? '|v:' + vv.join(',') : '') + '|p:' + cor + '|e:' + (esp ? 1 : 0) + ']';
+    if (dono) {
+      var pac = { tipo: 'abcrmCenasDono', pedido: pedido, texto: txt };
+      try { if (window.opener) { window.opener.postMessage(pac, 'https://web.whatsapp.com'); alert('Escolha enviada para a extensão. Pode fechar esta aba.'); window.close(); return; } } catch (e) {}
+      try { navigator.clipboard.writeText(txt).then(function () { alert('Escolha copiada. Volte ao WhatsApp e toque em COLAR ESCOLHA no card do cliente.'); }, function () { prompt('Copie este texto e cole em COLAR ESCOLHA no card do cliente:', txt); }); } catch (e) { prompt('Copie este texto e cole em COLAR ESCOLHA no card do cliente:', txt); }
+      return;
+    }
     location.href = 'https://wa.me/' + zap + '?text=' + encodeURIComponent(txt);
   };
+  if (dono) { var sb = document.getElementById('sub'); if (sb) sb.textContent = 'MODO DONO · escolhendo pelo cliente #' + (pedido || '?') + (comprado ? ' (' + maxB + ' cenas)' : '') + '. Aperte OK no final: a escolha volta para a extensão.'; }
   atualizar();
 })();
 </script>
