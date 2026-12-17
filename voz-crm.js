@@ -1,6 +1,14 @@
 /* \u00c1UDIOS DOS ARTISTAS NO SITE (extens\u00e3o Abertura CRM, 2.99.1118 \u00b7 dono, 17/12/2026)
    Bal\u00e3o igual ao \u00e1udio do WhatsApp, sobre o pr\u00f3prio site. Na p\u00e1gina inicial intercala com os depoimentos escritos ("Quem j\u00e1 entrou com abertura");
    nas outras p\u00e1ginas sobe sozinho no rodap\u00e9, 1 vez por visita. L\u00ea /vozes.json (s\u00f3 entra quem autorizou). Nunca toca sem o toque da pessoa. */
+/* estado pelo IP: servi\u00e7o que o contador de visitas j\u00e1 usa; guarda s\u00f3 a sigla, por 7 dias, no aparelho. No brinde a sigla vai junto com a escolha (|u:UF). */
+(function () {
+  if (window.top !== window || !/animacoes/.test(location.pathname) || !/[?&]b=1(&|$)/.test(location.search)) return;
+  try { var c = JSON.parse(localStorage.getItem('vozUF') || 'null'); if (c && c.uf && Date.now() - c.em < 6048e5) { window.vozUF = c.uf; return; } } catch (e) {}
+  var ok = /^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$/;
+  var geo = function (u) { return fetch(u).then(function (r) { return r.json(); }).then(function (j) { var uf = String(j.region_code || '').toUpperCase(); if (j.country_code && j.country_code !== 'BR') return ''; if (!ok.test(uf)) throw 0; return uf; }); };
+  geo('https://ipapi.co/json/').catch(function () { return geo('https://ipwho.is/'); }).then(function (uf) { window.vozUF = uf; try { localStorage.setItem('vozUF', JSON.stringify({ uf: uf, em: Date.now() })); } catch (e) {} }).catch(function () {});
+})();
 (function () {
   if (window.top !== window || window.vozCRM118) return; window.vozCRM118 = 1;
   if (!new Audio().canPlayType('audio/ogg; codecs=opus')) return;   // aparelho antigo que n\u00e3o toca a voz do WhatsApp: n\u00e3o mostra nada quebrado
