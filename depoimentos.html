@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Depoimentos | Abertura para Shows</title>
+<style>
+*{box-sizing:border-box}body{background:#eee9df;color:#162c30;font:16px system-ui;margin:0}main{max-width:570px;margin:7vh auto;padding:16px}h1{font-size:32px;letter-spacing:-1px}small{color:#147764;font-weight:700}article{background:white;margin:16px 0;padding:15px 18px;border-radius:0 17px 17px;box-shadow:0 2px 6px #1232;animation:chega .42s both}img{width:23px;vertical-align:middle}img.artista117{width:54px;height:54px;object-fit:contain;border-radius:12px;float:left;margin:0 12px 5px 0;background:#142833}section{clear:both}.mini article{padding:10px 12px}.mini p{margin-bottom:5px}.mini b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}p{color:#52686c;font-size:14px;margin:5px 0 13px}button{border:0;color:#175f56;background:none;font-size:23px;cursor:pointer}section{display:flex;align-items:center;gap:8px}canvas{width:100px;flex:1;height:38px;cursor:pointer}time{font-size:12px;color:#53676a}.mini{background:transparent}.mini header{display:none}.mini main,.mini article{margin:0}.mini main{padding:5px}.mini article{border:1px solid #cbdcd6}.mini #fechar{display:block;float:right}#fechar{display:none}@keyframes chega{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style><main><header><small>ABERTURA PARA SHOWS</small><h1>Na voz dos artistas</h1></header><div id="lista" aria-live="polite"></div></main>
+<script>
+const mini=location.search.includes('mini'),lista=document.querySelector('#lista');
+if(mini)document.body.className='mini';
+const estados='AC:do Acre|AL:de Alagoas|AP:do Amapá|AM:do Amazonas|BA:da Bahia|CE:do Ceará|DF:do Distrito Federal|ES:do Espírito Santo|GO:de Goiás|MA:do Maranhão|MT:de Mato Grosso|MS:de Mato Grosso do Sul|MG:de Minas Gerais|PA:do Pará|PB:da Paraíba|PR:do Paraná|PE:de Pernambuco|PI:do Piauí|RJ:do Rio de Janeiro|RN:do Rio Grande do Norte|RS:do Rio Grande do Sul|RO:de Rondônia|RR:de Roraima|SC:de Santa Catarina|SP:de São Paulo|SE:de Sergipe|TO:do Tocantins';
+const uf=Object.fromEntries(estados.split('|').map(x=>x.split(':')));
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let atual;
+function card(v){
+ const el=document.createElement('article');
+ el.innerHTML='<button id="fechar" aria-label="Fechar">×</button><img alt=""> <b></b><p></p><section><button aria-label="Reproduzir ou pausar">▶</button><canvas width="500" height="80"></canvas><time>…</time></section>';
+ const q=s=>el.querySelector(s),a=new Audio(),btn=q('section button'),cv=q('canvas'),g=cv.getContext('2d');
+ q('b').textContent=[v.nome,v.uf].filter(Boolean).join(' - ');q('p').textContent=v.produto;
+ q('img').onerror=()=>q('img').hidden=true;if(v.foto===v.path.replace(/\.ogg$/,'.jpg')){q('img').className='artista117';q('img').alt=v.nome;q('img').src='/'+v.foto}else if(!v.uf)q('img').hidden=true;else q('img').src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent('Bandeira '+({SP:'do estado de São Paulo',RJ:'do estado do Rio de Janeiro'}[v.uf]||uf[v.uf])+'.svg')+'?width=48';
+ q('#fechar').onclick=()=>{a.pause();parent.postMessage('fecharVoz',location.origin)};
+ let barras=Array(80).fill(0.12);
+ function draw(){g.clearRect(0,0,500,80);barras.forEach((h,i)=>{g.fillStyle=i/80<a.currentTime/a.duration?'#159dba':'#b4c4c8';g.fillRect(i*6.25,40-36*h,4,72*h)});if(Number.isFinite(a.duration))q('time').textContent=fmt(a.paused?a.duration:a.currentTime)}
+ a.onloadedmetadata=a.ontimeupdate=draw;a.onpause=()=>{btn.textContent='▶';draw()};a.onplay=()=>btn.textContent='Ⅱ';a.onerror=()=>q('time').textContent='Indisponível';
+ a.preload='metadata';a.src='/'+v.path;btn.onclick=()=>{if(!a.paused)return a.pause();if(atual)atual.pause();atual=a;a.play().catch(()=>q('time').textContent='Tente novamente')};
+ cv.onclick=e=>{if(isFinite(a.duration))a.currentTime=e.offsetX/cv.clientWidth*a.duration};
+ lista.append(el);draw();
+ const obs=new IntersectionObserver(async entries=>{if(!entries.some(x=>x.isIntersecting))return;obs.disconnect();try{const buf=await (await fetch('/'+v.path)).arrayBuffer(),ac=new OfflineAudioContext(1,1,16000),x=(await ac.decodeAudioData(buf)).getChannelData(0);barras=barras.map((_,i)=>{let h=0;for(let j=Math.floor(x.length*i/80);j<x.length*(i+1)/80;j+=5)h=Math.max(h,Math.abs(x[j]));return Math.max(.08,Math.sqrt(h))});draw()}catch{}});obs.observe(el)
+}
+fetch('/vozes.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{a=a.filter(x=>/^vozes\/[a-f0-9]{64}\.ogg$/.test(x.path)&&(!x.uf||uf[x.uf]));if(!a.length)throw Error();if(mini){card(a[Math.floor(Math.random()*a.length)]);parent.postMessage('abrirVoz',location.origin)}else a.forEach(card)}).catch(()=>{if(!mini)lista.textContent='Nenhum depoimento disponível no momento.'})
+</script></html>
