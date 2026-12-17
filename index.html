@@ -2053,6 +2053,15 @@ const ENT_WP_SVG = '<svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45
 function entWp(txt) { return 'https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER + '&text=' + encodeURIComponent(txt); }
 
 /* ---------- página do cliente ---------- */
+/* 17/12/2026: a mesma página entrega ABERTURA e ANIMAÇÃO DE LOGO (brindes BR…, presentinho NATAL…, arquivos "ANIMACAO …" ou link com ?anim) */
+function entAnim(r) {
+  return /^(NATAL|BR(?=[A-Z0-9]*\d))/i.test(String(r.pedido || '')) || /[?&]anim\b/.test(location.search)
+    || !!(r.arquivos && r.arquivos.length && r.arquivos.every(a => /^anima[cç][aã]o\b/i.test(String(a.nome || '').normalize('NFC'))));
+}
+function entNome(r) {   // sem nome cadastrado vinha o código do pedido (NATAL792084002): não mostra
+  const n = String(r.cliente || '').trim(), p = String(r.pedido || '').trim();
+  return n.toUpperCase() === p.toUpperCase() || /^(NATAL|AP-|BR)[A-Z]*\d[A-Z0-9]*$/i.test(n) ? '' : n;
+}
 async function entCliente(slug) {
   entMostrar('<div class="ent-marca">ABERTURA PARA SHOWS</div><div class="ent-spin"></div>');
   const r = ENTREGAS_URL ? await entApi({ a: 'ver', slug }) : { ok: false, erro: 'sem_url' };
@@ -2071,11 +2080,11 @@ async function entCliente(slug) {
 }
 /* antes de liberar o download: autoriza publicar no portfólio do YouTube? (qualquer resposta libera) */
 function entPergunta(slug, r) {
-  const nome = String(r.cliente || '').trim();
+  const nome = entNome(r), an = entAnim(r), obra = an ? 'animação' : 'abertura';
   entMostrar('<div class="ent-marca">ABERTURA PARA SHOWS</div>'
-    + '<div class="ent-hero"><div class="em">🎉</div><h1>SUA ABERTURA ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
+    + '<div class="ent-hero"><div class="em">🎉</div><h1>SUA ' + obra.toUpperCase() + ' ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
     + '<p>Antes de baixar, só uma perguntinha rápida:</p></div>'
-    + '<div class="ent-aut"><div class="ic">📺</div><h2>Você autoriza a gente a publicar a sua abertura, <span>de forma protegida</span>, no nosso portfólio do YouTube?</h2>'
+    + '<div class="ent-aut"><div class="ic">📺</div><h2>Você autoriza a gente a publicar a sua ' + obra + (an ? ' de logo' : '') + ', <span>de forma protegida</span>, no nosso portfólio do YouTube?</h2>'
     + '<p>Assim mais artistas conhecem o nosso trabalho. Qualquer que seja a sua resposta, o download é liberado logo em seguida.</p>'
     + '<div class="ent-aut-b"><button class="sim" id="entAutSim" onclick="entResponder(\'' + slug + '\',\'SIM\')">✅ SIM, AUTORIZO</button>'
     + '<button class="nao" id="entAutNao" onclick="entResponder(\'' + slug + '\',\'NAO\')">AGORA NÃO</button></div>'
@@ -2092,23 +2101,23 @@ async function entResponder(slug, resposta) {
   $a('entAutMsg').textContent = 'Não consegui registrar. Confira a internet e toque de novo.';
 }
 function entDownloads(slug, r, acabouDeResponder) {
-  const nome = String(r.cliente || '').trim();
+  const nome = entNome(r), an = entAnim(r), obra = an ? 'animação' : 'abertura';
   // WAV primeiro (qualidade máxima), depois o vídeo, depois MP3, depois o resto
   const ord = a => /\.wave?$/i.test(a.nome) || /wav/i.test(a.tipo) ? 0 : /\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(a.nome) || /^video\//i.test(a.tipo) ? 1 : /\.mp3$/i.test(a.nome) || /mpeg/i.test(a.tipo) ? 2 : 3;
   const arqs = r.arquivos.slice().sort((a, b) => ord(a) - ord(b));
   const temWav = arqs.some(x => ord(x) === 0), temVideo = arqs.some(x => ord(x) === 1);
   const botoes = arqs.map((a, i) => {
     const t = ord(a), top = i === 0;
-    const t1 = t === 0 ? 'BAIXAR EM WAV' : t === 1 ? 'BAIXAR O VÍDEO' : t === 2 ? 'BAIXAR EM MP3' : 'BAIXAR ARQUIVO';
-    const t2 = (t === 0 ? 'Qualidade máxima · use este no show' : t === 1 ? 'Vídeo da abertura para o telão / painel de LED' : t === 2 ? 'Para ouvir no celular e mandar no WhatsApp' : a.nome) + ' · ' + entTam(a.tamanho);
+    const t1 = t === 0 ? 'BAIXAR EM WAV' : t === 1 ? 'BAIXAR O VÍDEO' + (an && /\b2k\b/i.test(a.nome) ? ' EM 2K' : an && /1080p/i.test(a.nome) ? ' EM 1080p' : '') : t === 2 ? 'BAIXAR EM MP3' : 'BAIXAR ARQUIVO';
+    const t2 = (t === 0 ? 'Qualidade máxima · use este no show' : t === 1 ? (an ? (/\b2k\b/i.test(a.nome) ? 'Qualidade máxima · painel de LED grande' : 'Mais leve · telão, TV e computador comum') : 'Vídeo da abertura para o telão / painel de LED') : t === 2 ? 'Para ouvir no celular e mandar no WhatsApp' : a.nome) + ' · ' + entTam(a.tamanho);
     return '<a class="ent-arq' + (top ? ' top' : '') + '" href="' + esc(a.url) + '" target="_blank" rel="noopener" data-nome="' + esc(a.nome) + '" onclick="entBaixou(this,\'' + slug + '\')">'
       + '<span class="ic">⬇️</span><span class="tx"><div class="t1">' + t1 + '</div><div class="t2">' + esc(t2) + '</div></span>' + (t === 0 ? '<span class="tag">RECOMENDADO</span>' : '') + '</a>';
   }).join('');
   entMostrar('<div class="ent-marca">ABERTURA PARA SHOWS</div>'
-    + '<div class="ent-hero"><div class="em">🎉</div><h1>SUA ABERTURA ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
-    + '<p>Muito obrigado pela confiança! Foi um prazer criar essa abertura pra você. Agora é só baixar e fazer o público vir abaixo. 🔥</p>'
+    + '<div class="ent-hero"><div class="em">🎉</div><h1>SUA ' + obra.toUpperCase() + ' ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
+    + '<p>Muito obrigado pela confiança! Foi um prazer criar essa ' + obra + ' pra você. ' + (an ? 'Agora é só baixar e colocar a sua logo no telão. 🔥' : 'Agora é só baixar e fazer o público vir abaixo. 🔥') + '</p>'
     + '<div class="ent-prazo">⏳ Disponível por mais <b id="entFalta">' + entFalta(r.expira) + '</b> · até ' + entQuando(r.expira) + '</div></div>'
-    + (acabouDeResponder === 'SIM' ? '<div class="ent-aut-ok">📺 Valeu por autorizar! A sua abertura vai para o nosso portfólio no YouTube de forma protegida. 🙏</div>' : '')
+    + (acabouDeResponder === 'SIM' ? '<div class="ent-aut-ok">📺 Valeu por autorizar! A sua ' + obra + ' vai para o nosso portfólio no YouTube de forma protegida. 🙏</div>' : '')
     + '<div class="ent-arqs">' + botoes + '</div>'
     + '<div class="ent-h">ANTES DE TUDO</div><div class="ent-dicas">'
     + '<div class="ent-dica alerta"><span class="ic">☁️</span><div><b>Baixe agora e salve na nuvem</b><span>Este link expira em ' + entQuando(r.expira) + ' e os arquivos são apagados. Guarde no Google Drive, iCloud ou Dropbox <u>e</u> num pendrive, pra nunca perder.</span></div></div>'
@@ -2116,10 +2125,11 @@ function entDownloads(slug, r, acabouDeResponder) {
     + '<div class="ent-h">COMO USAR NO SHOW</div><div class="ent-dicas">'
     + (temWav ? '<div class="ent-dica"><span class="ic">🎚️</span><div><b>Prefira sempre o arquivo WAV</b><span>É a qualidade máxima, sem compressão. No som grande do evento a diferença aparece. O MP3 é para ouvir no celular e mandar no WhatsApp.</span></div></div>' : '')
     + (temVideo ? '<div class="ent-dica"><span class="ic">🖥️</span><div><b>Leve o vídeo num pendrive para o telão</b><span>Entregue o arquivo original para quem opera o painel de LED. Não mande pelo WhatsApp, porque ele comprime e a imagem perde qualidade.</span></div></div>' : '')
+    + (an ? '<div class="ent-dica"><span class="ic">✅</span><div><b>Teste no painel antes do show</b><span>Peça para o operador abrir o vídeo no painel de LED e conferir o tamanho, as cores e se a logo aparece inteira.</span></div></div>' : ''
     + '<div class="ent-dica"><span class="ic">🎤</span><div><b>Não fale no microfone enquanto a abertura toca</b><span>Falar por cima tapa os efeitos e a locução e soa amador. Deixe a abertura rolar inteira e entre com tudo no final: é aí que o público explode.</span></div></div>'
-    + '<div class="ent-dica"><span class="ic">🔊</span><div><b>Teste no som do evento antes</b><span>Na passagem de som, toque a abertura no volume do show para acertar o nível e evitar surpresa na hora.</span></div></div>'
+    + '<div class="ent-dica"><span class="ic">🔊</span><div><b>Teste no som do evento antes</b><span>Na passagem de som, toque a abertura no volume do show para acertar o nível e evitar surpresa na hora.</span></div></div>')
     + '</div>'
-    + '<a class="ent-wp" href="' + entWp('Oi! Baixei minha abertura' + (r.pedido ? ' (#' + r.pedido + ')' : '') + ' 🎉') + '" target="_blank" rel="noopener">' + ENT_WP_SVG + 'FALAR NO WHATSAPP</a>'
+    + '<a class="ent-wp" href="' + entWp('Oi! Baixei minha ' + obra + (r.pedido ? ' (#' + r.pedido + ')' : '') + ' 🎉') + '" target="_blank" rel="noopener">' + ENT_WP_SVG + 'FALAR NO WHATSAPP</a>'
     + '<div class="ent-rod">Ficou incrível? Marca a gente quando usar no show! 🙌<br><br>ABERTURA PARA SHOWS · aberturaparashow.com.br</div>');
   clearInterval(ENT.relogio);
   ENT.relogio = setInterval(() => { const el = $a('entFalta'); if (!el) return clearInterval(ENT.relogio); el.textContent = entFalta(r.expira); if (Date.parse(r.expira) < Date.now()) { clearInterval(ENT.relogio); entCliente(slug); } }, 30000);
