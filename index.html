@@ -410,6 +410,14 @@
   .bz{border-color:rgba(59,130,246,0.45);}
   .quiz-opt.sel,.quiz-opt.hi{background:rgba(8,10,14,0.38)!important;border-color:#ffffff;}
   .bstudio{background:linear-gradient(135deg,rgba(60,48,5,0.55),rgba(6,30,15,0.55))!important;}
+  /* ÍCONES DE TRAÇO (estilo app profissional) no lugar dos emojis */
+  .ico{width:1.15em;height:1.15em;vertical-align:-0.22em;margin-right:10px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.92}
+  .tag .ico{width:1.05em;height:1.05em;margin-right:4px;vertical-align:-0.2em}
+  .sn .ico{margin-right:6px}
+  .ent-hero .em .ico{width:48px;height:48px;margin:0}
+  .ent-dica .ic .ico{width:24px;height:24px;margin:0}
+  .ent-aut .ic .ico{width:38px;height:38px;margin:0}
+  .dl .ic .ico,a .ic .ico{margin:0}
 </style>
 
 <style>
@@ -510,19 +518,19 @@ a.tc-card:hover{border-color:#22c55e}
         <div class="dv gradual-item" style="animation-delay: 0.6s;"></div>
         
         <div class="gradual-item" style="animation-delay: 0.8s; margin-bottom: 12px;">
-          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('CANTOR')">🎤 CANTOR / BANDA</button>
+          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('CANTOR')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>CANTOR / BANDA</button>
         </div>
         <div class="gradual-item" style="animation-delay: 1.0s; margin-bottom: 12px;">
-          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('DJ')">🎧 DJ</button>
+          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('DJ')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>DJ</button>
         </div>
         <div class="gradual-item" style="animation-delay: 1.2s; margin-bottom: 12px;">
-          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('MC')">🔥 MC</button>
+          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('MC')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>MC</button>
         </div>
         <div class="gradual-item" style="animation-delay: 1.4s; margin-bottom: 12px;">
-          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('FESTIVAL')">🎪 FESTIVAL / EVENTO</button>
+          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('FESTIVAL')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>FESTIVAL / EVENTO</button>
         </div>
         <div class="gradual-item" style="animation-delay: 1.6s; margin-bottom: 12px;">
-          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('OUTRO')">🚀 OUTRO</button>
+          <button class="quiz-opt" style="margin-bottom:0;" onclick="selectPurpose('OUTRO')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>OUTRO</button>
         </div>
         <div class="tool-only">
         <p class="sl2 gradual-item" style="animation-delay: 1.8s;">FERRAMENTA PARA DJs</p>
@@ -561,7 +569,7 @@ a.tc-card:hover{border-color:#22c55e}
           <div class="stat gradual-item" style="animation-delay: 1.1s;"><div class="sn" data-target="10" data-prefix="+DE " data-suffix=" PAÍSES">0</div><div class="sl">PAÍSES ATENDIDOS</div></div>
           <div class="stat gradual-item" style="animation-delay: 1.4s;"><div class="sn" data-target="5" data-prefix="+DE " data-suffix="M VIEWS">0</div><div class="sl">VIEWS NO YOUTUBE</div></div>
           <div class="stat gradual-item" style="animation-delay: 1.7s;"><div class="sn" data-target="800" data-prefix="+DE " data-suffix="">0</div><div class="sl">PRODUÇÕES PUBLICADAS</div></div>
-          <div class="stat sw gradual-item" style="animation-delay: 2.0s;"><div class="sn">🏆 MAIOR PORTFÓLIO PÚBLICO DE ABERTURAS PARA SHOWS NO MUNDO</div></div>
+          <div class="stat sw gradual-item" style="animation-delay: 2.0s;"><div class="sn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>MAIOR PORTFÓLIO PÚBLICO DE ABERTURAS PARA SHOWS NO MUNDO</div></div>
         </div>
         <div class="dv2 gradual-item" style="animation-delay: 2.3s;"></div>
       </div>
@@ -577,7 +585,7 @@ a.tc-card:hover{border-color:#22c55e}
             <div class="bl"><span class="dot"></span>ABERTURA COMPLETA
               <svg class="wp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.39-1.39c1.48.81 3.15 1.24 4.84 1.24 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.23c-1.46 0-2.88-.39-4.11-1.13l-.29-.17-3.03.79.81-2.95-.19-.3C4.6 14.77 4.14 13.39 4.14 11.91c0-4.3 3.5-7.8 7.8-7.8 4.3 0 7.8 3.5 7.8 7.8s-3.5 7.8-7.8 7.8zm4.27-5.83c-.23-.12-1.36-.67-1.57-.75-.21-.08-.36-.12-.52.12-.16.24-.61.75-.75.91-.13.15-.27.17-.5.05-.23-.12-.97-.36-1.85-1.15-.68-.61-1.14-1.36-1.28-1.6-.14-.24-.01-.37.1-.5.11-.13.24-.34.36-.51.12-.17.16-.29.24-.48.08-.19.04-.36-.02-.51-.06-.15-.52-1.25-.71-1.71-.19-.46-.39-.39-.52-.4-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.51c.12.17 1.66 2.53 4.01 3.54.56.24 1 .38 1.34.49.56.18 1.07.16 1.47.1.45-.07 1.36-.56 1.55-1.09.19-.53.19-0.98.13-1.07-.06-.09-.23-.14-.46-.26z"/></svg>
             </div>
-            <div class="tags"><span class="tag">🎵 ÁUDIO</span><span class="plus">+</span><span class="tag v">🎬 VÍDEO</span></div>
+            <div class="tags"><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>ÁUDIO</span><span class="plus">+</span><span class="tag v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg>VÍDEO</span></div>
             <div class="bs">ÁUDIO EXCLUSIVO + VÍDEO PROFISSIONAL ULTRA HD PARA O TELÃO</div>
           </a>
         </div>
@@ -588,7 +596,7 @@ a.tc-card:hover{border-color:#22c55e}
             <div class="bl"><span class="dot"></span>ABERTURA EM ÁUDIO
               <svg class="wp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.39-1.39c1.48.81 3.15 1.24 4.84 1.24 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.23c-1.46 0-2.88-.39-4.11-1.13l-.29-.17-3.03.79.81-2.95-.19-.3C4.6 14.77 4.14 13.39 4.14 11.91c0-4.3 3.5-7.8 7.8-7.8 4.3 0 7.8 3.5 7.8 7.8s-3.5 7.8-7.8 7.8zm4.27-5.83c-.23-.12-1.36-.67-1.57-.75-.21-.08-.36-.12-.52.12-.16.24-.61.75-.75.91-.13.15-.27.17-.5.05-.23-.12-.97-.36-1.85-1.15-.68-.61-1.14-1.36-1.28-1.6-.14-.24-.01-.37.1-.5.11-.13.24-.34.36-.51.12-.17.16-.29.24-.48.08-.19.04-.36-.02-.51-.06-.15-.52-1.25-.71-1.71-.19-.46-.39-.39-.52-.4-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.51c.12.17 1.66 2.53 4.01 3.54.56.24 1 .38 1.34.49.56.18 1.07.16 1.47.1.45-.07 1.36-.56 1.55-1.09.19-.53.19-0.98.13-1.07-.06-.09-.23-.14-.46-.26z"/></svg>
             </div>
-            <div class="tags"><span class="tag">🎵 SOMENTE ÁUDIO</span><span class="tag off">SEM VÍDEO</span></div>
+            <div class="tags"><span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>SOMENTE ÁUDIO</span><span class="tag off">SEM VÍDEO</span></div>
             <div class="bs">LOCUÇÃO + PRODUÇÃO DE TRILHA SONORA E EFEITOS EXCLUSIVOS</div>
           </a>
         </div>
@@ -1183,19 +1191,19 @@ if (!/^#admin|^#entregas$|^#[a-z0-9]+(?:-[a-z0-9]+)*-[a-z0-9]{4}$/.test(location
    ========================================================================== */
 const STEPS = {
   autorizacao: { t: "ESTAMOS COM ALTO VOLUME DE ATENDIMENTOS.\n\nPOSSO FAZER ALGUMAS PERGUNTAS RÁPIDAS PARA TE PASSAR UM ORÇAMENTO MAIS RÁPIDO?", semContagem: true,
-    o: [["✅ SIM, RESPONDER RÁPIDO", "SIM"], ["❌ NÃO. PREFIRO QUE DEMORE MAIS O ATENDIMENTO", "NÃO"]] },
+    o: [["{check} SIM, RESPONDER RÁPIDO", "SIM"], ["{x} NÃO. PREFIRO QUE DEMORE MAIS O ATENDIMENTO", "NÃO"]] },
   atuacao: { t: "VOCÊ JÁ TRABALHA E ATUA ATIVAMENTE COMO ARTISTA PROFISSIONAL?",
-    o: [["🎤 SIM, TRABALHO PROFISSIONALMENTE COM SHOWS/EVENTOS", "PROFISSIONAL"], ["🎧 SIM, MAS AINDA ESTOU COMEÇANDO NA CARREIRA", "COMEÇANDO"], ["🚫 APENAS HOBBY / NÃO ATUO EM EVENTOS", "HOBBY"]] },
+    o: [["{briefcase} SIM, TRABALHO PROFISSIONALMENTE COM SHOWS/EVENTOS", "PROFISSIONAL"], ["{trending} SIM, MAS AINDA ESTOU COMEÇANDO NA CARREIRA", "COMEÇANDO"], ["{ban} APENAS HOBBY / NÃO ATUO EM EVENTOS", "HOBBY"]] },
   genero: { t: "QUAL É O SEU GÊNERO MUSICAL?", grade: true,
     o: [["FUNK", "FUNK"], ["SERTANEJO", "SERTANEJO"], ["ELETRÔNICA", "ELETRÔNICA"], ["PAGODE / SAMBA", "PAGODE / SAMBA"], ["GOSPEL", "GOSPEL"], ["RAP / TRAP", "RAP / TRAP"], ["FORRÓ / PISEIRO", "FORRÓ / PISEIRO"], ["POP / ROCK", "POP / ROCK"], ["AXÉ / ARROCHA", "AXÉ / ARROCHA"], ["OUTRO / VÁRIOS", "OUTRO / VÁRIOS"]] },
   origem: { t: "COMO VOCÊ CONHECEU O ABERTURA PARA SHOWS?", grade: true,
-    o: [["📸 INSTAGRAM", "INSTAGRAM"], ["▶️ YOUTUBE", "YOUTUBE"], ["🎵 TIKTOK", "TIKTOK"], ["🤝 INDICAÇÃO", "INDICAÇÃO"], ["🔎 GOOGLE", "GOOGLE"], ["✨ OUTRO", "OUTRO"]] },
+    o: [["{instagram} INSTAGRAM", "INSTAGRAM"], ["{youtube} YOUTUBE", "YOUTUBE"], ["{music} TIKTOK", "TIKTOK"], ["{users} INDICAÇÃO", "INDICAÇÃO"], ["{search} GOOGLE", "GOOGLE"], ["{more} OUTRO", "OUTRO"]] },
   aberturaAtual: { t: "VOCÊ JÁ POSSUI ALGUMA ABERTURA ESTRUTURADA PARA SEUS SHOWS?",
-    o: [["🔥 SIM, JÁ UTILIZO UMA ABERTURA DE ALTO NÍVEL", "SIM, DE ALTO NÍVEL"], ["⚡ SIM, MAS É UM MATERIAL BÁSICO E ANTIGO", "SIM, MAS BÁSICA/ANTIGA"], ["❌ NÃO UTILIZO NENHUMA ABERTURA NO MOMENTO", "NÃO UTILIZA"]] },
+    o: [["{star} SIM, JÁ UTILIZO UMA ABERTURA DE ALTO NÍVEL", "SIM, DE ALTO NÍVEL"], ["{history} SIM, MAS É UM MATERIAL BÁSICO E ANTIGO", "SIM, MAS BÁSICA/ANTIGA"], ["{x} NÃO UTILIZO NENHUMA ABERTURA NO MOMENTO", "NÃO UTILIZA"]] },
   duracao: { t: "QUAL É A DURAÇÃO ESTIMADA QUE VOCÊ DESEJA PARA A SUA ABERTURA?",
-    o: [["⏱️ 1 MINUTO", "1 MINUTO"], ["⏱️ 1 MINUTO E MEIO (1:30)", "1:30"], ["⏱️ 2 MINUTOS", "2 MINUTOS"], ["⏱️ 2 MINUTOS E MEIO (2:30)", "2:30"], ["⏱️ 3 MINUTOS", "3 MINUTOS"], ["🤔 NÃO SEI, QUERO UMA INDICAÇÃO", "NÃO SABE / QUER INDICAÇÃO"]] },
+    o: [["{timer} 1 MINUTO", "1 MINUTO"], ["{timer} 1 MINUTO E MEIO (1:30)", "1:30"], ["{timer} 2 MINUTOS", "2 MINUTOS"], ["{timer} 2 MINUTOS E MEIO (2:30)", "2:30"], ["{timer} 3 MINUTOS", "3 MINUTOS"], ["{help} NÃO SEI, QUERO UMA INDICAÇÃO", "NÃO SABE / QUER INDICAÇÃO"]] },
   investimento: { t: "PRETENDE INVESTIR POR AGORA? OU:",
-    o: [["💎 SIM, QUERO INVESTIR POIS JÁ TENHO UM EVENTO PARA USAR", "SIM, JÁ TEM EVENTO"], ["📈 ESTÁ AINDA NO CAMPO DAS IDEIAS", "CAMPO DAS IDEIAS"], ["🔍 NO MOMENTO ESTOU APENAS PESQUISANDO OPÇÕES E VALORES", "SÓ PESQUISANDO"]] },
+    o: [["{gem} SIM, QUERO INVESTIR POIS JÁ TENHO UM EVENTO PARA USAR", "SIM, JÁ TEM EVENTO"], ["{bulb} ESTÁ AINDA NO CAMPO DAS IDEIAS", "CAMPO DAS IDEIAS"], ["{search} NO MOMENTO ESTOU APENAS PESQUISANDO OPÇÕES E VALORES", "SÓ PESQUISANDO"]] },
   prazo: { t: "PARA QUANDO VOCÊ PRECISA DESSE PROJETO PRONTO?", tipo: 'prazo' },
   nome: { t: "PARA FINALIZAR: QUAL É O SEU NOME ARTÍSTICO?", tipo: 'nome' }
 };
@@ -1224,12 +1232,12 @@ const INFO_SERVICO = {
   'ABERTURA COMPLETA': {
     msg: 'ABERTURA COMPLETA (ÁUDIO + VÍDEO)',
     inclui: 'ÁUDIO EXCLUSIVO + VÍDEO PROFISSIONAL ULTRA HD',
-    tags: '<span class="tag">🎵 ÁUDIO</span><span class="plus">+</span><span class="tag v">🎬 VÍDEO</span>'
+    tags: '<span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>ÁUDIO</span><span class="plus">+</span><span class="tag v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg>VÍDEO</span>'
   },
   'ABERTURA EM ÁUDIO': {
     msg: 'ABERTURA EM ÁUDIO (SOMENTE ÁUDIO, SEM VÍDEO)',
     inclui: 'LOCUÇÃO + TRILHA SONORA E EFEITOS EXCLUSIVOS',
-    tags: '<span class="tag">🎵 SOMENTE ÁUDIO</span><span class="tag off">SEM VÍDEO</span>'
+    tags: '<span class="tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>SOMENTE ÁUDIO</span><span class="tag off">SEM VÍDEO</span>'
   }
 };
 function htmlServico() {
@@ -1315,8 +1323,10 @@ function atualizarProgresso(k) {
   document.getElementById('qProgTxt').textContent = 'PERGUNTA ' + i + ' DE ' + tot;
 }
 
+const ICO={mic:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>',headphones:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',megaphone:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',ticket:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>',more:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>',trophy:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',music:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',film:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg>',check:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',x:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',briefcase:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',trending:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>',ban:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',instagram:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>',youtube:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>',users:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',search:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',star:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',history:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>',timer:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>',help:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>',gem:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6M2 9h20"/></svg>',bulb:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg>',calendar:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',zap:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',leaf:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',home:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',hourglass:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg>',ok:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',tv:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="15" x="2" y="7" rx="2"/><path d="m17 2-5 5-5-5"/></svg>',download:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>',cloud:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',sliders:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>',monitor:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',volume:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'};
+function icTxt(t){return escHtml(t).replace(/^\{(\w+)\}\s*/,function(m,n){return ICO[n]||''})}
 function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-const NAV_HTML = '<button class="quiz-back" onclick="voltarEtapa()">← VOLTAR</button><button class="quiz-reset" onclick="resetToMainMenu()">🏠 INÍCIO</button>';
+const NAV_HTML = '<button class="quiz-back" onclick="voltarEtapa()">← VOLTAR</button><button class="quiz-reset" onclick="resetToMainMenu()">' + ICO.home + 'INÍCIO</button>';
 
 function renderStep(k) {
   quizCur = k;
@@ -1329,13 +1339,13 @@ function renderStep(k) {
   if (st.tipo === 'prazo') {
     const hoje = new Date(); const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const atual = userAnswers.prazoTipo === 'DATA ESPECÍFICA' ? userAnswers.prazoData : '';
-    h += '<button class="quiz-opt hi" onclick="abrirData()">📅 TENHO UMA DATA ESPECÍFICA<small>RECOMENDADO: GARANTE SUA DATA NA AGENDA</small></button>'
+    h += '<button class="quiz-opt hi" onclick="abrirData()">' + ICO.calendar + 'TENHO UMA DATA ESPECÍFICA<small>RECOMENDADO: GARANTE SUA DATA NA AGENDA</small></button>'
       + '<div class="date-box' + (atual ? ' on' : '') + '" id="dateBox"><label class="input-date-label" for="datePickerInput">SELECIONE O DIA DO EVENTO / ENTREGA:</label>'
       + '<input type="date" class="quiz-input-date" id="datePickerInput" min="' + iso(hoje) + '" value="' + (atual ? isoDeBR(atual) : '') + '">'
       + '<div class="q-warn" id="dateWarn"></div>'
       + '<button class="quiz-opt" style="text-align:center;background:rgba(255,255,255,0.15);margin:8px 0 0;" onclick="confirmarData()">CONFIRMAR DATA</button></div>'
-      + '<button class="quiz-opt" onclick="escolherPrazo(\'URGENTE (ATÉ 7 DIAS)\')">🚨 TENHO URGÊNCIA (ATÉ 7 DIAS)</button>'
-      + '<button class="quiz-opt" onclick="escolherPrazo(\'POUCA URGÊNCIA / SEM PRESSA\')">🕊️ POUCA URGÊNCIA / SEM PRESSA</button>';
+      + '<button class="quiz-opt" onclick="escolherPrazo(\'URGENTE (ATÉ 7 DIAS)\')">' + ICO.zap + 'TENHO URGÊNCIA (ATÉ 7 DIAS)</button>'
+      + '<button class="quiz-opt" onclick="escolherPrazo(\'POUCA URGÊNCIA / SEM PRESSA\')">' + ICO.leaf + 'POUCA URGÊNCIA / SEM PRESSA</button>';
   } else if (st.tipo === 'nome') {
     h += '<div class="input-date-container"><label class="input-date-label" for="nomeInput">NOME ARTÍSTICO (OPCIONAL):</label>'
       + '<input type="text" class="quiz-input-date" id="nomeInput" maxlength="60" autocomplete="off" placeholder="EX.: DJ FULANO" value="' + escHtml(userAnswers.nome) + '"></div>'
@@ -1343,10 +1353,10 @@ function renderStep(k) {
       + '<button class="q-skip" onclick="userAnswers.nome=\'\';irPara(\'final\')">PULAR ESTA PERGUNTA</button><br>';
   } else {
     h += '<div class="qopts' + (st.grade ? ' grid' : '') + '">' + st.o.map(([txt, val]) =>
-      '<button class="quiz-opt' + (userAnswers[k] === val ? ' sel' : '') + '" data-v="' + escHtml(val) + '">' + escHtml(txt) + '</button>').join('') + '</div>';
+      '<button class="quiz-opt' + (userAnswers[k] === val ? ' sel' : '') + '" data-v="' + escHtml(val) + '">' + icTxt(txt) + '</button>').join('') + '</div>';
   }
   h += (k === quizFlow[0] && k === 'autorizacao')
-    ? '<button class="quiz-reset-full" onclick="resetToMainMenu()">🏠 VOLTAR PARA O INÍCIO</button>'
+    ? '<button class="quiz-reset-full" onclick="resetToMainMenu()">' + ICO.home + 'VOLTAR PARA O INÍCIO</button>'
     : NAV_HTML;
   stage.innerHTML = '<div class="quiz-step active">' + h + '</div>';
   stage.querySelectorAll('.qopts .quiz-opt').forEach(b => b.addEventListener('click', () => responder(k, b.dataset.v)));
@@ -1400,7 +1410,7 @@ function renderFinal(stage) {
     + '<div class="dv" style="margin-bottom:24px;"></div>'
     + '<a href="#" class="btn-wp-final" onclick="executeFinalRedirect(event)"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.39-1.39c1.48.81 3.15 1.24 4.84 1.24 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm4.27 12.4c-.23-.12-1.36-.67-1.57-.75-.21-.08-.36-.12-.52.12-.16.24-.61.75-.75.91-.13.15-.27.17-.5.05-.23-.12-.97-.36-1.85-1.15-.68-.61-1.14-1.36-1.28-1.6-.14-.24-.01-.37.1-.5.11-.13.24-.34.36-.51.12-.17.16-.29.24-.48.08-.19.04-.36-.02-.51-.06-.15-.52-1.25-.71-1.71-.19-.46-.39-.39-.52-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34 1 2.51c.12.17 1.66 2.53 4.01 3.54.56.24 1 .38 1.34.49.56.18 1.07.16 1.47.1.45-.07 1.36-.56 1.55-1.09.19-.53.19-.98.13-1.07-.06-.09-.23-.14-.46-.26z"/></svg>AVANÇAR PARA O WHATSAPP</a>'
     + '<button class="quiz-back" style="margin-top:20px;" onclick="voltarEtapa()">← MODIFICAR RESPOSTAS</button>'
-    + '<button class="quiz-reset" style="margin-top:20px;" onclick="resetToMainMenu()">🏠 INÍCIO</button>'
+    + '<button class="quiz-reset" style="margin-top:20px;" onclick="resetToMainMenu()">' + ICO.home + 'INÍCIO</button>'
     + '</div>';
 }
 
@@ -2075,7 +2085,7 @@ async function entCliente(slug) {
   const rod = '<div class="ent-rod">ABERTURA PARA SHOWS · aberturaparashow.com.br</div>';
   if (!r.ok) {
     const exp = r.erro === 'expirou';
-    entMostrar('<div class="ent-marca">ABERTURA PARA SHOWS</div><div class="ent-hero"><div class="em">' + (exp ? '⌛' : '🔎') + '</div>'
+    entMostrar('<div class="ent-marca">ABERTURA PARA SHOWS</div><div class="ent-hero"><div class="em">' + (exp ? ICO.hourglass : ICO.search) + '</div>'
       + '<h1>' + (exp ? 'ESTE LINK <span>EXPIROU</span>' : r.erro === 'rede' ? 'SEM <span>CONEXÃO</span>' : 'LINK NÃO <span>ENCONTRADO</span>') + '</h1>'
       + '<p>' + (exp ? 'Por segurança, os arquivos ficam disponíveis só por um tempo. Fale com a gente no WhatsApp que a gente te ajuda.'
         : r.erro === 'rede' ? 'Confira a sua internet e recarregue a página.' : 'Confira se o link está completo, igual ao que você recebeu.') + '</p></div>'
@@ -2089,11 +2099,11 @@ async function entCliente(slug) {
 function entPergunta(slug, r) {
   const nome = entNome(r), an = entAnim(r), obra = an ? 'animação' : 'abertura';
   entMostrar('<div class="ent-marca">ABERTURA PARA SHOWS</div>'
-    + '<div class="ent-hero"><div class="em">🎉</div><h1>SUA ' + obra.toUpperCase() + ' ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
+    + '<div class="ent-hero"><div class="em">' + ICO.ok + '</div><h1>SUA ' + obra.toUpperCase() + ' ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
     + '<p>Antes de baixar, só uma perguntinha rápida:</p></div>'
-    + '<div class="ent-aut"><div class="ic">📺</div><h2>Você autoriza a gente a publicar a sua ' + obra + (an ? ' de logo' : '') + ', <span>de forma protegida</span>, no nosso portfólio do YouTube?</h2>'
+    + '<div class="ent-aut"><div class="ic">' + ICO.tv + '</div><h2>Você autoriza a gente a publicar a sua ' + obra + (an ? ' de logo' : '') + ', <span>de forma protegida</span>, no nosso portfólio do YouTube?</h2>'
     + '<p>Assim mais artistas conhecem o nosso trabalho. Qualquer que seja a sua resposta, o download é liberado logo em seguida.</p>'
-    + '<div class="ent-aut-b"><button class="sim" id="entAutSim" onclick="entResponder(\'' + slug + '\',\'SIM\')">✅ SIM, AUTORIZO</button>'
+    + '<div class="ent-aut-b"><button class="sim" id="entAutSim" onclick="entResponder(\'' + slug + '\',\'SIM\')">' + ICO.check + 'SIM, AUTORIZO</button>'
     + '<button class="nao" id="entAutNao" onclick="entResponder(\'' + slug + '\',\'NAO\')">AGORA NÃO</button></div>'
     + '<div class="ent-aut-m" id="entAutMsg"></div></div>'
     + '<div class="ent-rod">ABERTURA PARA SHOWS · aberturaparashow.com.br</div>');
@@ -2118,26 +2128,26 @@ function entDownloads(slug, r, acabouDeResponder) {
     const t1 = t === 0 ? 'BAIXAR EM WAV' : t === 1 ? 'BAIXAR O VÍDEO' + (an && /\b2k\b/i.test(a.nome) ? ' EM 2K' : an && /1080p/i.test(a.nome) ? ' EM 1080p' : '') : t === 2 ? 'BAIXAR EM MP3' : 'BAIXAR ARQUIVO';
     const t2 = (t === 0 ? 'Qualidade máxima · use este no show' : t === 1 ? (an ? (/\b2k\b/i.test(a.nome) ? 'Qualidade máxima · painel de LED grande' : 'Mais leve · telão, TV e computador comum') : 'Vídeo da abertura para o telão / painel de LED') : t === 2 ? 'Para ouvir no celular e mandar no WhatsApp' : a.nome) + ' · ' + entTam(a.tamanho);
     return '<a class="ent-arq' + (top ? ' top' : '') + '" href="' + esc(a.url) + '" target="_blank" rel="noopener" data-nome="' + esc(a.nome) + '" onclick="entBaixou(this,\'' + slug + '\')">'
-      + '<span class="ic">⬇️</span><span class="tx"><div class="t1">' + t1 + '</div><div class="t2">' + esc(t2) + '</div></span>' + (t === 0 ? '<span class="tag">RECOMENDADO</span>' : '') + '</a>';
+      + '<span class="ic">' + ICO.download + '</span><span class="tx"><div class="t1">' + t1 + '</div><div class="t2">' + esc(t2) + '</div></span>' + (t === 0 ? '<span class="tag">RECOMENDADO</span>' : '') + '</a>';
   }).join('');
   entMostrar('<div class="ent-marca">ABERTURA PARA SHOWS</div>'
-    + '<div class="ent-hero"><div class="em">🎉</div><h1>SUA ' + obra.toUpperCase() + ' ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
-    + '<p>Muito obrigado pela confiança! Foi um prazer criar essa ' + obra + ' pra você. ' + (an ? 'Agora é só baixar e colocar a sua logo no telão. 🔥' : 'Agora é só baixar e fazer o público vir abaixo. 🔥') + '</p>'
+    + '<div class="ent-hero"><div class="em">' + ICO.ok + '</div><h1>SUA ' + obra.toUpperCase() + ' ESTÁ <span>PRONTA</span>' + (nome ? ',<br>' + esc(nome) : '') + '!</h1>'
+    + '<p>Muito obrigado pela confiança! Foi um prazer criar essa ' + obra + ' pra você. ' + (an ? 'Agora é só baixar e colocar a sua logo no telão.' : 'Agora é só baixar e fazer o público vir abaixo.') + '</p>'
     + '<div class="ent-prazo">⏳ Disponível por mais <b id="entFalta">' + entFalta(r.expira) + '</b> · até ' + entQuando(r.expira) + '</div></div>'
-    + (acabouDeResponder === 'SIM' ? '<div class="ent-aut-ok">📺 Valeu por autorizar! A sua ' + obra + ' vai para o nosso portfólio no YouTube de forma protegida. 🙏</div>' : '')
+    + (acabouDeResponder === 'SIM' ? '<div class="ent-aut-ok">Valeu por autorizar! A sua ' + obra + ' vai para o nosso portfólio no YouTube de forma protegida.</div>' : '')
     + '<div class="ent-arqs">' + botoes + '</div>'
     + '<div class="ent-h">ANTES DE TUDO</div><div class="ent-dicas">'
-    + '<div class="ent-dica alerta"><span class="ic">☁️</span><div><b>Baixe agora e salve na nuvem</b><span>Este link expira em ' + entQuando(r.expira) + ' e os arquivos são apagados. Guarde no Google Drive, iCloud ou Dropbox <u>e</u> num pendrive, pra nunca perder.</span></div></div>'
+    + '<div class="ent-dica alerta"><span class="ic">' + ICO.cloud + '</span><div><b>Baixe agora e salve na nuvem</b><span>Este link expira em ' + entQuando(r.expira) + ' e os arquivos são apagados. Guarde no Google Drive, iCloud ou Dropbox <u>e</u> num pendrive, pra nunca perder.</span></div></div>'
     + '</div>'
     + '<div class="ent-h">COMO USAR NO SHOW</div><div class="ent-dicas">'
-    + (temWav ? '<div class="ent-dica"><span class="ic">🎚️</span><div><b>Prefira sempre o arquivo WAV</b><span>É a qualidade máxima, sem compressão. No som grande do evento a diferença aparece. O MP3 é para ouvir no celular e mandar no WhatsApp.</span></div></div>' : '')
-    + (temVideo ? '<div class="ent-dica"><span class="ic">🖥️</span><div><b>Leve o vídeo num pendrive para o telão</b><span>Entregue o arquivo original para quem opera o painel de LED. Não mande pelo WhatsApp, porque ele comprime e a imagem perde qualidade.</span></div></div>' : '')
-    + (an ? '<div class="ent-dica"><span class="ic">✅</span><div><b>Teste no painel antes do show</b><span>Peça para o operador abrir o vídeo no painel de LED e conferir o tamanho, as cores e se a logo aparece inteira.</span></div></div>' : ''
-    + '<div class="ent-dica"><span class="ic">🎤</span><div><b>Não fale no microfone enquanto a abertura toca</b><span>Falar por cima tapa os efeitos e a locução e soa amador. Deixe a abertura rolar inteira e entre com tudo no final: é aí que o público explode.</span></div></div>'
-    + '<div class="ent-dica"><span class="ic">🔊</span><div><b>Teste no som do evento antes</b><span>Na passagem de som, toque a abertura no volume do show para acertar o nível e evitar surpresa na hora.</span></div></div>')
+    + (temWav ? '<div class="ent-dica"><span class="ic">' + ICO.sliders + '</span><div><b>Prefira sempre o arquivo WAV</b><span>É a qualidade máxima, sem compressão. No som grande do evento a diferença aparece. O MP3 é para ouvir no celular e mandar no WhatsApp.</span></div></div>' : '')
+    + (temVideo ? '<div class="ent-dica"><span class="ic">' + ICO.monitor + '</span><div><b>Leve o vídeo num pendrive para o telão</b><span>Entregue o arquivo original para quem opera o painel de LED. Não mande pelo WhatsApp, porque ele comprime e a imagem perde qualidade.</span></div></div>' : '')
+    + (an ? '<div class="ent-dica"><span class="ic">' + ICO.ok + '</span><div><b>Teste no painel antes do show</b><span>Peça para o operador abrir o vídeo no painel de LED e conferir o tamanho, as cores e se a logo aparece inteira.</span></div></div>' : ''
+    + '<div class="ent-dica"><span class="ic">' + ICO.mic + '</span><div><b>Não fale no microfone enquanto a abertura toca</b><span>Falar por cima tapa os efeitos e a locução e soa amador. Deixe a abertura rolar inteira e entre com tudo no final: é aí que o público explode.</span></div></div>'
+    + '<div class="ent-dica"><span class="ic">' + ICO.volume + '</span><div><b>Teste no som do evento antes</b><span>Na passagem de som, toque a abertura no volume do show para acertar o nível e evitar surpresa na hora.</span></div></div>')
     + '</div>'
-    + '<a class="ent-wp" href="' + entWp('Oi! Baixei minha ' + obra + (r.pedido ? ' (#' + r.pedido + ')' : '') + ' 🎉') + '" target="_blank" rel="noopener">' + ENT_WP_SVG + 'FALAR NO WHATSAPP</a>'
-    + '<div class="ent-rod">Ficou incrível? Marca a gente quando usar no show! 🙌<br><br>ABERTURA PARA SHOWS · aberturaparashow.com.br</div>');
+    + '<a class="ent-wp" href="' + entWp('Oi! Baixei minha ' + obra + (r.pedido ? ' (#' + r.pedido + ')' : '')) + '" target="_blank" rel="noopener">' + ENT_WP_SVG + 'FALAR NO WHATSAPP</a>'
+    + '<div class="ent-rod">Ficou incrível? Marca a gente quando usar no show!<br><br>ABERTURA PARA SHOWS · aberturaparashow.com.br</div>');
   clearInterval(ENT.relogio);
   ENT.relogio = setInterval(() => { const el = $a('entFalta'); if (!el) return clearInterval(ENT.relogio); el.textContent = entFalta(r.expira); if (Date.parse(r.expira) < Date.now()) { clearInterval(ENT.relogio); entCliente(slug); } }, 30000);
 }
