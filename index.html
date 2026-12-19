@@ -162,7 +162,6 @@
   .rsb:hover{border-color:rgba(59,130,246,0.55);background:rgba(30,64,175,0.14);}
    
   #quizSection{display:none;margin-top:15px;}
-  #quizSection{background:rgba(0,0,0,0.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px 16px;}   /* camada escura atrás das perguntas: o fundo do site atrapalhava a leitura */
   .quiz-step{display:none;}
   .quiz-step.active{display:block;}
   .quiz-title{color:#fff;font-size:22px;font-weight:700;margin-bottom:24px;line-height:1.4;text-align:center;min-height:62px;white-space:pre-wrap;text-transform:uppercase;}
@@ -404,6 +403,13 @@
     .adm-lead .ctl{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;min-width:0;}
     .adm-lead .ctl > *{flex:1 1 130px;}
   }
+  /* VIDRO ESCURO NOS BOTÕES (estilo iPhone): escurece e desfoca só atrás de cada botão; a piscada (glow-box) continua igual */
+  .btn,.quiz-opt{background:rgba(8,10,14,0.55)!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,0.18);box-shadow:inset 0 1px 0 rgba(255,255,255,0.14),inset 1.5px 0 3px rgba(255,40,90,0.32),inset -1.5px 0 3px rgba(0,210,255,0.32),-2px 0 6px rgba(255,40,90,0.22),2px 0 6px rgba(0,210,255,0.22),0 6px 18px rgba(0,0,0,0.35);}   /* bordas com aberração cromática desfocada (luz batendo no vidro) */
+  .btn:hover,.quiz-opt:hover{background:rgba(8,10,14,0.42)!important;border-color:rgba(255,255,255,0.55);}
+  .bp{border-color:rgba(255,255,255,0.4);}
+  .bz{border-color:rgba(59,130,246,0.45);}
+  .quiz-opt.sel,.quiz-opt.hi{background:rgba(8,10,14,0.38)!important;border-color:#ffffff;}
+  .bstudio{background:linear-gradient(135deg,rgba(60,48,5,0.55),rgba(6,30,15,0.55))!important;}
 </style>
 
 <style>
@@ -2328,5 +2334,64 @@ entRota();
   } catch (e) {}
 })();
 </script>
-<script src="/voz-crm.js" defer id="voz-crm"></script></body>
+<script src="/voz-crm.js" defer id="voz-crm"></script><!-- ÁUDIO DE DEPOIMENTO CHEGANDO (igual WhatsApp): 1 por visita, 3 s depois do primeiro clique num botão (o navegador só deixa tocar som depois de um clique) -->
+<style>
+#zapDep{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));z-index:99990;font-family:'Segoe UI',system-ui,sans-serif;pointer-events:none}
+#zapDep .zg{display:inline-flex;align-items:center;gap:8px;background:#202c33;color:#8696a0;font-size:13px;padding:8px 12px;border-radius:0 10px 10px 10px;box-shadow:0 2px 10px rgba(0,0,0,.45);animation:zapIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+#zapDep .zg i{width:8px;height:8px;border-radius:50%;background:#25d366;animation:zapPisca 1s infinite}
+#zapDep .zb{pointer-events:auto;position:relative;background:#202c33;color:#e9edef;border-radius:0 12px 12px 12px;padding:8px 10px 6px;box-shadow:0 4px 18px rgba(0,0,0,.5);animation:zapIn .42s cubic-bezier(.2,.9,.3,1.3) both}
+#zapDep .zb:before{content:'';position:absolute;left:-8px;top:0;border:8px solid transparent;border-top-color:#202c33;border-right-color:#202c33;border-width:0 8px 10px 0}
+#zapDep .zn{font-size:12.5px;font-weight:600;color:#53bdeb;margin:0 22px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zapDep .zr{display:flex;align-items:center;gap:10px}
+#zapDep .za{width:44px;height:44px;border-radius:50%;flex:none;background:#3b4a54 center/cover;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;position:relative}
+#zapDep .za:after{content:'';position:absolute;right:-3px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z'/%3E%3C/svg%3E") center/11px no-repeat;border:2px solid #202c33}
+#zapDep button.zp{background:none;border:0;color:#aebac1;font-size:22px;width:28px;cursor:pointer;padding:0}
+#zapDep canvas{flex:1;height:30px;min-width:0;cursor:pointer}
+#zapDep .zt{display:flex;justify-content:space-between;font-size:11px;color:#8696a0;margin:2px 0 0 82px}
+#zapDep .zx{position:absolute;right:6px;top:4px;background:none;border:0;color:#8696a0;font-size:18px;cursor:pointer;line-height:1}
+@keyframes zapIn{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes zapPisca{50%{opacity:.25}}
+@keyframes zapSai{to{opacity:0;transform:translateY(24px)}}
+</style>
+<script>
+(function(){
+  var feito=false;try{feito=sessionStorage.getItem('zapDep')==='1'}catch(e){}
+  if(feito)return;
+  function primeiro(ev){
+    if(!ev.target.closest('.btn,.quiz-opt,.rsb'))return;
+    document.removeEventListener('click',primeiro,true);
+    try{sessionStorage.setItem('zapDep','1')}catch(e){}
+    var som=new Audio('/notif-zap.mp3');som.preload='auto';som.volume=.8;
+    fetch('/vozes.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(l){
+      l=(l||[]).filter(function(x){return x&&/^vozes\/[a-f0-9]{64}\.ogg$/.test(x.path)});if(!l.length)return;
+      var v=l[Math.floor(Math.random()*l.length)];setTimeout(function(){mostrar(v,som)},3000);
+    }).catch(function(){});
+  }
+  document.addEventListener('click',primeiro,true);
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function mostrar(v,som){
+    var box=document.createElement('div');box.id='zapDep';box.innerHTML='<div class="zg"><i></i>gravando áudio…</div>';document.body.appendChild(box);
+    setTimeout(function(){
+      var d=new Date(),hora=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      var foto=v.foto&&v.foto===v.path.replace(/\.ogg$/,'.jpg')?'/'+v.foto:'';
+      box.innerHTML='<div class="zb"><button class="zx" aria-label="Fechar">×</button><div class="zn">'+esc([v.nome,v.uf].filter(Boolean).join(' - '))+'</div>'
+        +'<div class="zr"><div class="za"'+(foto?' style="background-image:url(\''+foto+'\')"':'')+'>'+(foto?'':esc(String(v.nome||'?').replace(/^dj\s+/i,'').charAt(0).toUpperCase()))+'</div>'
+        +'<button class="zp" aria-label="Ouvir">▶</button><canvas width="400" height="60"></canvas></div><div class="zt"><span class="zd">0:00</span><span>'+hora+'</span></div></div>';
+      try{som.currentTime=0;som.play().catch(function(){})}catch(e){}
+      var a=new Audio('/'+v.path),bt=box.querySelector('.zp'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),zd=box.querySelector('.zd'),barras=[];
+      for(var i=0;i<40;i++)barras.push(.2+Math.abs(Math.sin(i*1.7))*.6);
+      var fmt=function(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+      function draw(){g.clearRect(0,0,400,60);var p=a.duration?a.currentTime/a.duration:0;barras.forEach(function(h,i){g.fillStyle=i/40<p?'#53bdeb':'#8696a0';g.fillRect(i*10,30-26*h,5,52*h)});if(isFinite(a.duration))zd.textContent=fmt(a.paused?a.duration:a.currentTime)}
+      a.preload='metadata';a.onloadedmetadata=a.ontimeupdate=draw;a.onplay=function(){bt.textContent='❚❚'};a.onpause=a.onended=function(){bt.textContent='▶';draw()};
+      a.onerror=function(){zd.textContent='abrir';bt.onclick=function(){location.href='/depoimentos.html'}};
+      bt.onclick=function(){a.paused?a.play().catch(function(){location.href='/depoimentos.html'}):a.pause()};
+      cv.onclick=function(e){if(isFinite(a.duration)){a.currentTime=e.offsetX/cv.clientWidth*a.duration;if(a.paused)a.play().catch(function(){})}};
+      box.querySelector('.zx').onclick=function(){a.pause();box.firstChild.style.animation='zapSai .25s forwards';setTimeout(function(){box.remove()},260)};
+      fetch('/'+v.path).then(function(r){return r.arrayBuffer()}).then(function(b){return new OfflineAudioContext(1,1,16000).decodeAudioData(b)}).then(function(buf){var x=buf.getChannelData(0);barras=barras.map(function(_,i){var h=0;for(var j=Math.floor(x.length*i/40);j<x.length*(i+1)/40;j+=7)h=Math.max(h,Math.abs(x[j]));return Math.max(.1,Math.sqrt(h))});draw()}).catch(function(){});
+      draw();
+    },1400);
+  }
+})();
+</script>
+</body>
 </html>
