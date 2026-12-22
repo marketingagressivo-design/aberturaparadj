@@ -1,4 +1,10 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RED LOOP VJ • Abertura para Shows</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-BC3TGMB77E"></script>
+<script>/* Analytics: o endereço vai SEM o WhatsApp (w) e o pedido (p) do cliente; só as marcas de campanha passam */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+(()=>{const a=new URLSearchParams(location.search),b=new URLSearchParams();a.forEach((v,k)=>{if(/^(utm_\w+|gclid|gbraid|wbraid|fbclid)$/.test(k))b.set(k,v)});const x=b.toString();
+gtag('js',new Date());gtag('config','G-BC3TGMB77E',{page_location:location.origin+'/animacoes/'+(x?'?'+x:'')})})();
+const conta=(n,d)=>{try{gtag('event',n,d||{})}catch(e){}};</script>
+<title>RED LOOP VJ • Abertura para Shows</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#0b0b0e;color:#fafafa;font:16px system-ui}main{width:min(94%,960px);margin:auto;padding:3vh 0 6vh}header{font:bold 11px monospace;letter-spacing:3px;color:#ff475e}h1{font:950 clamp(30px,7vw,62px)/1 Arial;letter-spacing:-.05em;margin:14px 0 6px}#prev{display:block;object-fit:cover;border:1px solid #333;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;pointer-events:none}
 #trans,#entrega{margin:18px 0}#trans h3,#entrega h3{font:bold 11px monospace;letter-spacing:3px;color:#ff475e;margin:0 0 8px}.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tg button{flex:none;text-align:left;padding:8px;font-size:13px}.tg button[aria-pressed=true]{border-color:#ff405a;background:#3b141f}.tg video{object-fit:cover;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;pointer-events:none;background:#000;display:block;margin-bottom:6px}.ps{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px}.ps select{flex:1}.ex{display:block;color:#8a8a92;font-size:11px}section{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}button,select{color:inherit;background:#19191e;border:1px solid #46464c;padding:13px;border-radius:9px;font:600 15px system-ui;cursor:pointer;flex:1}button[aria-pressed=true]{border-color:#ff405a;background:#3b141f}#send{background:#e82343;width:100%;border:0;padding:17px;font-size:17px}#send:disabled{opacity:.4}p,small{color:#bbb}small{display:block;margin:8px 0}[hidden]{display:none}
 #modes button{flex:1 1 30%}#bar{position:sticky;top:0;z-index:5;background:#0b0b0e;padding:10px 0;margin:0;border-bottom:1px solid #26262c;align-items:center;justify-content:space-between}#cnt{font:700 18px system-ui;flex:0 0 auto}#cnt b{color:#ff405a}#limpar{flex:0 0 auto;padding:9px 14px;font-size:13px}
@@ -92,7 +98,7 @@ function toque(id){el('status').textContent='';ir(id,0);window.scrollTo({top:0,b
 function alterna(){
   el('status').textContent='';aviso=false;if(BREVE.includes(ver)){el('status').textContent='Esta cena chega em breve. Por enquanto é só para ver.';return}const i=sel.indexOf(ver);
   if(i>=0)sel.splice(i,1);
-  else{if(sel.length>=limite()){el('status').textContent='Você já escolheu as '+limite()+' cenas. Tire uma para escolher outra.';return}sel.push(ver)}
+  else{if(sel.length>=limite()){el('status').textContent='Você já escolheu as '+limite()+' cenas. Tire uma para escolher outra.';return}sel.push(ver);conta('selecionar_cena',{cena:ver})}
   marca();
 }
 /* prévias em vídeo no PRÓPRIO SITE (24 fps, sem som): /animacoes/videos/ID.mp4 (720p), ID-m.mp4 (480p, celular) e ID.jpg (capa). Trocou um vídeo? Suba o número de VV. */
@@ -100,7 +106,7 @@ const VV='1',VDIR='/animacoes/videos/',CEL=Math.min(screen.width,innerWidth)<700
 const TRANS=[['portal','Portal'],['laminas','Lâminas'],['eco','Eco lateral'],['mosaico','Mosaico'],['pulso','Pulso horizontal'],['zoom','Zoom na logo']];
 const chave=()=>ver==='red'?(modo==='logo'?'red-logo':'red-cor'):ver;
 function draw(){
-  const id=chave(),box=el('prevbox');if(box.dataset.k===id)return;box.dataset.k=id;
+  const id=chave(),box=el('prevbox');if(box.dataset.k===id)return;box.dataset.k=id;conta('ver_cena',{cena:id});
   const velho=el('prev');if(velho&&velho.pause){velho.pause();velho.removeAttribute('src');velho.load()}
   box.innerHTML='<video id="prev" aria-label="Demonstração da cena" poster="'+VDIR+id+'.jpg?v='+VV+'" src="'+VDIR+id+(CEL?'-m':'')+'.mp4?v='+VV+'" autoplay muted loop playsinline preload="auto"></video>';
   toca();
@@ -127,6 +133,7 @@ el('send').hidden=!/^\d{10,15}$/.test(w);
 el('send').onclick=()=>{
   if(!sel.length)return;
   if(sel.length<limite()&&!aviso){aviso=true;el('status').textContent='Você escolheu '+sel.length+' de '+limite()+' cenas. Toque em OK de novo para enviar assim, ou escolha mais.';return}
+  conta('enviar_escolha',{total_cenas:sel.length,cenas:sel.join(','),transport_type:'beacon'});
   const ids=sel.map(real),c=ids.filter(x=>!ehFoto(x)),f=ids.filter(x=>ehFoto(x)||x==='beet');
   const label=modo==='logo'?'Só logo':'Logo + foto '+(modo==='cor'?'colorida':'preto e branco');
   const msg='[VJ] '+pedido+' • '+sel.length+' cenas • '+label+' [c:'+c.join(',')+'|f:'+f.join(',')+'|p:'+el('palette').value+'|e:'+Number(esp)+'|t:'+modo+(transCod()?'|x:'+transCod():'')+'|d:'+entrega+']';
