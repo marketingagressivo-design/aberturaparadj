@@ -8,7 +8,7 @@ const conta=(n,d)=>{try{gtag('event',n,d||{})}catch(e){}};</script>
 <style>*{box-sizing:border-box}body{margin:0;background:#0b0b0e;color:#fafafa;font:16px system-ui}main{width:min(94%,960px);margin:auto;padding:3vh 0 6vh}header{font:bold 11px monospace;letter-spacing:3px;color:#ff475e}h1{font:950 clamp(30px,7vw,62px)/1 Arial;letter-spacing:-.05em;margin:14px 0 6px}#prev{display:block;object-fit:cover;border:1px solid #333;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;pointer-events:none}
 #trans,#entrega{margin:18px 0}#trans h3,#entrega h3{font:bold 11px monospace;letter-spacing:3px;color:#ff475e;margin:0 0 8px}.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tg button{flex:none;text-align:left;padding:8px;font-size:13px}.tg button[aria-pressed=true]{border-color:#ff405a;background:#3b141f}.tg video{object-fit:cover;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;pointer-events:none;background:#000;display:block;margin-bottom:6px}.ps{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:14px}.ps select{flex:1}.ex{display:block;color:#8a8a92;font-size:11px}section{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}button,select{color:inherit;background:#19191e;border:1px solid #46464c;padding:13px;border-radius:9px;font:600 15px system-ui;cursor:pointer;flex:1}button[aria-pressed=true]{border-color:#ff405a;background:#3b141f}#send{background:#e82343;width:100%;border:0;padding:17px;font-size:17px}#send:disabled{opacity:.4}p,small{color:#bbb}small{display:block;margin:8px 0}[hidden]{display:none}
 #modes button{flex:1 1 30%}#bar{position:sticky;top:0;z-index:5;background:#0b0b0e;padding:10px 0;margin:0;border-bottom:1px solid #26262c;align-items:center;justify-content:space-between}#cnt{font:700 18px system-ui;flex:0 0 auto}#cnt b{color:#ff405a}#limpar{flex:0 0 auto;padding:9px 14px;font-size:13px}
-#stage{position:relative;touch-action:pan-y;user-select:none}#cover{position:absolute;inset:0;z-index:2}#stage .seta{position:absolute;top:50%;transform:translateY(-50%);z-index:3;flex:none;width:46px;height:64px;padding:0;font-size:30px;background:#000a;border:1px solid #fff4;animation:pisca 1.6s ease-in-out 3}#seta-e{left:6px}#seta-d{right:6px}@keyframes pisca{50%{background:#e82343aa}}#marcar{position:absolute;top:8px;right:8px;z-index:3;flex:none;padding:11px 14px;font-size:14px;background:#000b}#marcar[aria-pressed=true]{background:#e82343;border-color:#fff}#leg{position:absolute;left:10px;bottom:8px;z-index:3;font:700 13px system-ui;text-shadow:0 1px 3px #000;pointer-events:none}#dica{text-align:center;color:#ff8da0;font-size:13px;margin:8px 0}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin:6px 0}#grid button{flex:none;text-align:left;padding:12px 11px;font-size:13px;position:relative;line-height:1.25}#grid button[aria-pressed=true]::after{content:"✓";position:absolute;right:9px;top:8px;color:#ff405a;font-size:17px}#grid button.ver{outline:2px solid #fafafa55}#grid .tit{grid-column:1/-1;font:bold 11px monospace;letter-spacing:3px;color:#ff475e;margin:12px 0 0}#grid .red{border-color:#ff405a}#grid small{display:block;margin:3px 0 0;color:#8a8a92;font-weight:400;font-size:11px}</style><style id="controles1212">
+#stage{position:relative;touch-action:pan-y;user-select:none}#cover{position:absolute;inset:0;z-index:2}#stage .seta{position:absolute;top:50%;transform:translateY(-50%);z-index:3;flex:none;width:46px;height:64px;padding:0;font-size:30px;background:#000a;border:1px solid #fff4;animation:pisca 1.6s ease-in-out 3}#seta-e{left:6px}#seta-d{right:6px}@keyframes pisca{50%{background:#e82343aa}}#marcar{position:absolute;top:8px;right:8px;z-index:3;flex:none;padding:11px 14px;font-size:14px;background:#000b}#marcar[aria-pressed=true]{background:#e82343;border-color:#fff}#leg{position:absolute;left:10px;bottom:8px;z-index:3;font:700 13px system-ui;text-shadow:0 1px 3px #000;pointer-events:none}#dica{text-align:center;color:#ff8da0;font-size:13px;margin:8px 0}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin:6px 0}#grid button{flex:none;text-align:left;padding:12px 11px;font-size:13px;position:relative;line-height:1.25}#grid button[aria-pressed=true]::after{content:"✓";position:absolute;right:9px;top:8px;color:#ff405a;font-size:17px}#grid button.ver{outline:2px solid #fafafa55}#grid .tit{grid-column:1/-1;font:bold 11px monospace;letter-spacing:3px;color:#ff475e;margin:12px 0 0}#grid .red{border-color:#ff405a}#grid small{display:block;margin:3px 0 0;color:#8a8a92;font-weight:400;font-size:11px}#corbox{display:block}#corbox.falta{border:2px solid #ff405a;border-radius:10px;padding:10px}#cortit{font-weight:700;margin-bottom:8px}#cores{display:grid;grid-auto-rows:46px;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}#cores button{display:flex;align-items:center;gap:8px;padding:11px;font-size:14px}.bola{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid #fff6;display:inline-block;vertical-align:-3px}</style><style id="controles1212">
 #stage .seta,#stage #marcar,#stage #badge{border:1px solid #ffffff50;background:#09090dc9;color:#fff;box-shadow:0 1px 5px #0004;line-height:1.1}
 #stage .seta{width:30px;height:38px;min-width:0;min-height:0;padding:0;font-size:23px;border-radius:12px}
 #stage #seta-e{left:7px}#stage #seta-d{right:7px}
@@ -24,31 +24,42 @@ const conta=(n,d)=>{try{gtag('event',n,d||{})}catch(e){}};</script>
 @media(max-width:520px){#modes{gap:6px}#modes button{padding:8px 4px;font-size:13px;min-height:44px}}
 </style>
 <main><header>ABERTURA PARA SHOWS &nbsp; / &nbsp; ESCOLHA DAS CENAS</header><h1>Animação da sua logo</h1>
-<p id="intro">Arraste para o lado para ver cada cena. Quando gostar de uma, toque em “Selecionar” no canto do vídeo e o número sobe. No final, aperte OK.</p>
+<p id="intro">Arraste para o lado para ver cada cena. Quando gostar de uma, toque em “Selecionar” no canto do vídeo e o número sobe. Depois marque a cor de cada uma. No final, aperte OK.</p>
 <section id="modes"><button data-modo="logo">Só logo</button><button data-modo="cor">Logo + foto colorida</button><button data-modo="pb">Logo + foto preto e branco</button></section>
 <small id="modoinfo"></small>
 <div id="stage"><div id="prevbox"></div><div id="cover"></div><button class="seta" id="seta-e" aria-label="Cena anterior">‹</button><button class="seta" id="seta-d" aria-label="Próxima cena">›</button><button id="marcar"></button><div id="leg"></div></div>
 <div id="dica">‹ arraste para o lado para ver as outras cenas ›<br>toque em “Selecionar” no canto da tela para marcar</div>
-<small>Contém flashes. A escolha de foto, a cor e o espectro valem para todas as cenas. A prévia aparece em vermelho; o seu vídeo sai na cor escolhida.</small>
-<section><select aria-label="Cor dos efeitos" id="palette"><option value="red">Vermelho</option><option value="ice">Gelo</option><option value="green">Verde neon</option><option value="pink">Rosa</option><option value="violet">Violeta</option><option value="blue">Azul</option><option value="amber">Âmbar</option><option value="mono">Branco</option></select><button id="spectrum">Espectro</button></section>
+<small>Contém flashes. Cada animação pode ter uma cor diferente. A demonstração aparece em uma cor só; a sua sai na cor que você marcar.</small>
+<section id="corbox"><div id="cortit"></div><div id="cores"></div></section>
+<section><button id="spectrum">Espectro</button></section>
 <section id="bar"><div id="cnt"></div><button id="limpar">Limpar</button></section>
 <div id="grid"></div>
 <section id="trans" hidden><h3>TRANSIÇÕES ENTRE AS CENAS</h3>
 <div id="transModo" class="lin" style="display:flex;gap:8px;margin-bottom:8px"><button data-tm="todas">Uma só para todas</button><button data-tm="passagens">Uma para cada passagem</button></div>
 <div id="transCorpo"></div><small>A transição aparece na troca de uma cena para a outra, no tempo da música.</small></section>
-<section id="entrega"><h3>COMO QUER RECEBER</h3><div class="lin" style="display:flex;gap:8px;flex-wrap:wrap"><button data-en="unico">Tudo num vídeo só</button><button data-en="separados">Cada cena em um arquivo</button><button data-en="ambos">Os dois</button></div>
+<section id="entrega"><h3>COMO QUER RECEBER</h3><div class="lin" style="display:flex;gap:8px;flex-wrap:wrap"><button data-en="separados">Cada animação em um arquivo</button><button data-en="unico">Tudo num vídeo só</button></div>
 <small id="entregaInfo"></small></section>
-<button id="send" hidden>OK — enviar minha escolha pelo WhatsApp</button><p id="status" role="status"></p></main>
+<p id="faltacor" style="color:#ff8da0;font-weight:700"></p><button id="send" hidden>OK — enviar minha escolha pelo WhatsApp</button><p id="status" role="status"></p></main>
 <script>
 
 const q=new URLSearchParams(location.search),el=id=>document.getElementById(id),w=(q.get('w')||'').replace(/\D/g,''),pedido=(q.get('p')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,64);
 const limite=()=>Math.min(MAX,ordem().filter(x=>!BREVE.includes(x)).length);
 const MAX=Math.max(1,Math.min(40,parseInt(q.get('max'),10)||15));
-let modo='cor',esp=false,tmodo='todas',tTodas='zoom',tPass={},entrega='unico',ver='red',sel=[],aviso=false;
+let modo='cor',esp=false,tmodo='todas',tTodas='zoom',tPass={},entrega='separados',ver='red',sel=[],aviso=false;
 const LOGOS=[];
 const FOTOS=[['brega','Brega Funk v5'],['alok','Alok'],['brega30','Brega Funk · 30 s'],['estilhaco','Estilhaço Monocromo · 30 s']];
-/* só prévia: a extensão ainda não produz estas cenas (o pedido sairia sem elas). Quando produzir, tirar o id daqui. */
-const BREVE=['estilhaco'];
+/* ids aqui aparecem como "em breve" e não podem ser escolhidos */
+const BREVE=[];/* galeria1270: uma cor por animação, obrigatória */
+const CORES=[['red','Vermelho','#ff2838'],['ice','Gelo','#c8ecff'],['green','Verde neon','#39ff78'],['pink','Rosa','#ff28aa'],['violet','Violeta','#9646ff'],['blue','Azul','#288cff'],['amber','Âmbar','#ffb028'],['mono','Branco','#ffffff']],corDe={};
+const semCor=()=>sel.filter(id=>!corDe[id]);
+const cor=id=>CORES.find(c=>c[0]===corDe[id]),bola=c=>'<span class="bola" style="background:'+c[2]+'"></span>';
+function coresDesenhar(){
+  el('cortit').textContent=(corDe[ver]?'Cor da animação ':'Escolha a cor da animação ')+nome(ver);el('corbox').classList.toggle('falta',sel.includes(ver)&&!corDe[ver]);
+  const f=semCor();el('faltacor').textContent=f.length?'Falta escolher a cor de: '+f.map(nome).join(', ')+'.':'';
+  el('cores').innerHTML=CORES.map(c=>'<button data-cor="'+c[0]+'" aria-pressed="'+(cor(ver)===c)+'">'+bola(c)+c[1]+'</button>').join('');
+  document.querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>{corDe[ver]=b.dataset.cor;marca()});
+  document.querySelectorAll('#grid button').forEach(b=>{const s=b.querySelector('small');if(!s)return;s.dataset.b=s.dataset.b||s.textContent;s.innerHTML=s.dataset.b+(sel.includes(b.dataset.id)?' · '+(cor(b.dataset.id)?bola(cor(b.dataset.id))+' '+cor(b.dataset.id)[1]:'<b style="color:#ff8da0">falta a cor</b>'):'')});
+}
 const ehFoto=id=>FOTOS.some(f=>f[0]===id),nome=id=>id==='red'?'RED LOOP VJ':((LOGOS.concat(FOTOS).find(x=>x[0]===id)||[0,id])[1]);
 const real=id=>id==='red'?(modo==='logo'?'beetlogo':'beet'):id;
 function grade(){
@@ -61,11 +72,11 @@ function grade(){
   marca();
 }
 function transDesenhar(){
-  const n=sel.length,box=el('trans');box.hidden=n<2;
+  const n=sel.length,box=el('trans');box.hidden=n<2||entrega==='separados';
   document.querySelectorAll('[data-tm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tm===tmodo)));
   document.querySelectorAll('[data-en]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.en===entrega)));
-  el('entregaInfo').textContent=entrega==='unico'?'Um vídeo com todas as cenas e as transições.':entrega==='separados'?'Um arquivo por cena, cada um em loop, sem transição.':'O vídeo com todas as cenas e também um arquivo por cena.';
-  if(n<2)return;
+  el('entregaInfo').textContent=entrega==='unico'?'Um vídeo com todas as cenas e as transições, na cor da primeira que você escolheu.':'Um arquivo por animação, cada um em loop e na cor que você marcou.';
+  if(n<2||entrega==='separados')return;
   const card=(id,nm,on,acao)=>'<button data-'+acao+'="'+id+'" aria-pressed="'+on+'">'+'<video src="'+VDIR+'t-'+id+'.mp4?v='+VV+'" autoplay muted loop playsinline></video>'+nm+'</button>';
   if(tmodo==='todas')el('transCorpo').innerHTML='<div class="tg">'+TRANS.map(([id,nm])=>card(id,nm,id===tTodas,'tt')).join('')+'</div>';
   else{
@@ -77,7 +88,7 @@ function transDesenhar(){
   document.querySelectorAll('[data-tp]').forEach(s=>s.onchange=()=>{tPass[s.dataset.tp]=s.value});
 }
 function transCod(){
-  if(sel.length<2)return '';
+  if(sel.length<2||entrega==='separados')return '';
   if(tmodo==='todas')return tTodas;
   const l=[];for(let i=0;i<sel.length-1;i++)l.push(tPass[sel[i]+'>'+sel[i+1]]||tTodas);return l.join('.');
 }
@@ -86,7 +97,7 @@ function marca(){
   el('cnt').innerHTML='Escolhidas: <b>'+sel.length+'</b> de '+limite();
   document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modo===modo)));
   el('modoinfo').textContent=modo==='logo'?'Só a sua logo, sem foto.':'Foto '+(modo==='cor'?'colorida':'preto e branco')+' em todas as cenas que usam foto.';
-  el('send').disabled=!sel.length;transDesenhar();
+  el('send').disabled=!sel.length||semCor().length>0;transDesenhar();coresDesenhar();
   const o=ordem(),ok=sel.includes(ver);el('marcar').setAttribute('aria-pressed',String(ok));el('marcar').textContent=ok?'✓ Selecionada':BREVE.includes(ver)?'Em breve':'Selecionar';
   el('leg').textContent=(o.indexOf(ver)+1)+' de '+o.length+' · '+nome(ver);
 }
@@ -131,12 +142,12 @@ el('spectrum').onclick=()=>{esp=!esp;el('spectrum').textContent=esp?'Espectro li
 el('spectrum').textContent='Espectro desligado';
 el('send').hidden=!/^\d{10,15}$/.test(w);
 el('send').onclick=()=>{
-  if(!sel.length)return;
+  if(!sel.length||semCor().length)return;
   if(sel.length<limite()&&!aviso){aviso=true;el('status').textContent='Você escolheu '+sel.length+' de '+limite()+' cenas. Toque em OK de novo para enviar assim, ou escolha mais.';return}
   conta('enviar_escolha',{total_cenas:sel.length,cenas:sel.join(','),transport_type:'beacon'});
   const ids=sel.map(real),c=ids.filter(x=>!ehFoto(x)),f=ids.filter(x=>ehFoto(x)||x==='beet');
   const label=modo==='logo'?'Só logo':'Logo + foto '+(modo==='cor'?'colorida':'preto e branco');
-  const msg='[VJ] '+pedido+' • '+sel.length+' cenas • '+label+' [c:'+c.join(',')+'|f:'+f.join(',')+'|p:'+el('palette').value+'|e:'+Number(esp)+'|t:'+modo+(transCod()?'|x:'+transCod():'')+'|d:'+entrega+']';
+  const msg='[VJ] '+pedido+' • '+sel.length+' cenas • '+label+' [c:'+c.join(',')+'|f:'+f.join(',')+'|p:'+cor(sel[0])[0]+'|e:'+Number(esp)+'|t:'+modo+(transCod()?'|x:'+transCod():'')+'|d:'+entrega+'|k:'+sel.map(id=>real(id)+'.'+cor(id)[0]).join('-')+']';
   location.href='https://wa.me/'+w+'?text='+encodeURIComponent(msg)};
 grade();draw();
 </script></html>
